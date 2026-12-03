@@ -22,6 +22,7 @@ const siteDescription =
   "Virtual Site Visit Barokah Regency Jatinangor, perumahan murah bersubsidi di Cinanjung Sumedang. Tipe 30/60 bebas banjir, angsuran mulai Rp 1.045.700/bln bunga flat 5% KPR FLPP BTN.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://barokah-regency-jatinangor.vercel.app"),
   title: siteTitle,
   description: siteDescription,
   keywords: [
