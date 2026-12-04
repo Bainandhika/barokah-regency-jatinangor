@@ -25,9 +25,6 @@ export function AdvantagesSection() {
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 space-y-7">
         <div className="max-w-2xl space-y-2.5">
-          <span className="inline-flex items-center rounded-full bg-primary/10 text-primary px-3.5 py-1 text-xs font-bold tracking-wide uppercase">
-            Checkpoint 1 • Keunggulan Kawasan
-          </span>
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-on-surface leading-snug">
             Lingkungan Nyaman, Terjaga, &amp; Bernilai Investasi
           </h2>
