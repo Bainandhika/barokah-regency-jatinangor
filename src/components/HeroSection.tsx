@@ -38,27 +38,23 @@ export function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-3 pb-10 sm:pt-5 lg:py-12">
         <div className="flex-1 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-8">
           <div className="w-full max-w-2xl flex flex-col gap-3 sm:gap-4">
-            <span className="inline-flex items-center self-start rounded-full bg-white/12 border border-white/25 px-3 py-1 text-xs font-bold tracking-wide uppercase text-white">
-              Rumah Subsidi {SITE_CONFIG.unitTypeLabel} · KPR FLPP BTN
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center rounded-full bg-background border border-outline-variant/60 px-3 py-1 font-display text-xs font-bold tracking-wide capitalize text-primary shadow-sm">
+                Barokah Regency Jatinangor
+              </span>
+              <span className="inline-flex items-center rounded-full bg-white/12 border border-white/25 px-3 py-1 text-xs font-bold tracking-wide uppercase text-white">
+                Rumah Subsidi {SITE_CONFIG.unitTypeLabel}
+              </span>
+            </div>
 
             <h1 className="font-display text-[1.625rem] sm:text-4xl lg:text-5xl font-bold text-white leading-[1.15] tracking-tight text-left">
-              Rumah Subsidi di Jatinangor, Cicilan Mulai Rp&nbsp;1&nbsp;Jutaan
+              Rumah Scandinavian di Tanjungsari - Jatinangor, Cicilan Mulai Rp&nbsp;1&nbsp;Jutaan
             </h1>
 
             <p className="text-sm sm:text-base lg:text-lg text-white/90 text-left leading-snug max-w-xl">
-              Tipe 30/60 · 2 kamar tidur · KPR FLPP bunga 5% tetap sampai lunas.
-              Sejuk, bebas banjir, dekat kampus &amp; Tol Cisumdawu.
-            </p>
-
-            <p className="text-sm sm:text-base text-white/90 tabular-nums">
-              Cicilan flat mulai{" "}
-              <strong className="text-white font-extrabold">
-                {formatRupiah(FAVORITE_TENOR.monthlyInstallment)}/bln
-              </strong>{" "}
-              <span className="text-white/75">
-                (tenor {FAVORITE_TENOR.years} tahun)
-              </span>
+              Tipe 30/60 &nbsp; | &nbsp; 2 kamar tidur &nbsp; | &nbsp; Cicilan flat sampai lunas.
+              <br />
+              Sejuk, bebas banjir, dekat kawasan pendididkan &amp; Tol Cisumdawu.
             </p>
 
             <div className="pt-1 space-y-2">
@@ -74,7 +70,7 @@ export function HeroSection() {
                 </a>
 
                 <p className="text-xs text-white/75 text-center sm:hidden">
-                  Gratis &amp; tanpa komitmen · Dibalas setiap hari 08.00–17.00 WIB
+                  Gratis &amp; tanpa komitmen | Dibalas setiap hari 08.00–17.00 WIB
                 </p>
 
                 <a
@@ -87,7 +83,7 @@ export function HeroSection() {
               </div>
 
               <p className="hidden sm:block text-xs text-white/75">
-                Gratis &amp; tanpa komitmen · Dibalas setiap hari 08.00–17.00 WIB
+                Gratis &amp; tanpa komitmen | Dibalas setiap hari 08.00–17.00 WIB
               </p>
             </div>
           </div>
