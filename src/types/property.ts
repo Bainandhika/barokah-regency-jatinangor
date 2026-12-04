@@ -23,6 +23,14 @@ export interface LocationLandmark {
   category: string;
 }
 
+export interface FloorplanRect {
+  /** Coordinates in cm on a 600 × 1000 cm lot (0,0 = rear-left). */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 export interface FloorplanHotspot {
   id: string;
   name: string;
@@ -36,13 +44,13 @@ export interface FloorplanHotspot {
     label?: string;
     objectPosition?: string;
   }[];
-  xPercent: number;
-  yPercent: number;
+  rect: FloorplanRect;
 }
 
 export interface BuildingSpec {
   label: string;
   value: string;
+  highlight?: boolean;
 }
 
 export interface KprTenorOption {
@@ -76,6 +84,12 @@ export interface TourCheckpoint {
 
 export interface CostBreakdownItem {
   label: string;
-  value: string;
-  highlight?: boolean;
+  amount: number;
+  note?: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
