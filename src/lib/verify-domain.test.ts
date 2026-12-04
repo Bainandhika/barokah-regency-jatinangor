@@ -31,37 +31,33 @@ function assertValidWebp(filePath: string, label: string): number {
   return buffer.length;
 }
 
-test("FLOORPLAN_HOTSPOTS has 5 non-overlapping rooms inside 600x1000 lot with Pin 5 at rear", () => {
+test("FLOORPLAN_HOTSPOTS has 5 well-spaced pins inside denah-rumah.webp bounds", () => {
   assert.equal(FLOORPLAN_HOTSPOTS.length, 5);
+  assert.equal(SITE_CONFIG.assets.floorplan, "/images/denah-rumah.webp");
 
   for (const room of FLOORPLAN_HOTSPOTS) {
-    const { x, y, w, h } = room.rect;
-    assert.ok(x >= 0 && x + w <= 600, `${room.id} X bounds invalid`);
-    assert.ok(y >= 0 && y + h <= 1000, `${room.id} Y bounds invalid`);
-    assert.ok(w >= 120 && h >= 120, `${room.id} too small for mobile tap target`);
+    assert.ok(
+      room.xPercent >= 15 && room.xPercent <= 85,
+      `${room.id} xPercent (${room.xPercent}) out of bounds`,
+    );
+    assert.ok(
+      room.yPercent >= 12 && room.yPercent <= 60,
+      `${room.id} yPercent (${room.yPercent}) out of bounds`,
+    );
     assert.ok(room.materials.length > 0, `${room.id} must have materials`);
   }
 
   for (let i = 0; i < FLOORPLAN_HOTSPOTS.length; i++) {
     for (let j = i + 1; j < FLOORPLAN_HOTSPOTS.length; j++) {
-      const a = FLOORPLAN_HOTSPOTS[i].rect;
-      const b = FLOORPLAN_HOTSPOTS[j].rect;
-      const overlaps =
-        a.x < b.x + b.w &&
-        a.x + a.w > b.x &&
-        a.y < b.y + b.h &&
-        a.y + a.h > b.y;
-      assert.equal(
-        overlaps,
-        false,
-        `Rooms ${FLOORPLAN_HOTSPOTS[i].id} and ${FLOORPLAN_HOTSPOTS[j].id} overlap`,
+      const a = FLOORPLAN_HOTSPOTS[i];
+      const b = FLOORPLAN_HOTSPOTS[j];
+      const dist = Math.hypot(a.xPercent - b.xPercent, a.yPercent - b.yPercent);
+      assert.ok(
+        dist >= 12,
+        `Pins ${a.id} and ${b.id} are too close (${dist.toFixed(1)}%)`,
       );
     }
   }
-
-  const dapur = FLOORPLAN_HOTSPOTS.find((r) => r.id === "dapur");
-  assert.ok(dapur, "dapur room must exist");
-  assert.equal(dapur.rect.y, 0, "Pin 5 (dapur) must sit in the rear yard zone");
 });
 
 test("FLOORPLAN_HOTSPOTS room inspiration images are compressed WebP totaling < 400 KB", () => {
