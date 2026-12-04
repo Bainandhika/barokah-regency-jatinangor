@@ -70,11 +70,6 @@ export function KprDocumentChecklist({
             );
           })}
         </div>
-
-        <p className="text-xs sm:text-sm text-on-surface-variant">
-          Berkas identitas dasar yang sudah dicentang tetap tersimpan saat
-          berpindah profesi.
-        </p>
       </div>
 
       <div
@@ -169,7 +164,6 @@ export function KprDocumentChecklist({
 
         <div className="pt-2 border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
           <p className="text-xs sm:text-sm text-on-surface-variant tabular-nums">
-            Profil aktif:{" "}
             <strong className="text-on-surface">
               {activeProfessionTab.label}
             </strong>{" "}
