@@ -2,6 +2,7 @@ import type {
   AdvantageItem,
   BuildingSpec,
   CostBreakdownItem,
+  FaqItem,
   FloorplanHotspot,
   KprDocumentItem,
   KprTenorOption,
@@ -11,31 +12,28 @@ import type {
 } from "../types/property";
 
 export const SITE_CONFIG = {
-  projectName: "Barokah Regency — Jatinangor, Sumedang",
+  brandName: "Barokah Regency Jatinangor",
   shortName: "Barokah Regency",
   unitTypeLabel: "TIPE 30/60",
-  developerName: "PT. Barokah Abadi Mulialand (PT. BAM)",
-  developerShort: "PT. BAM",
+  developerName: "PT.\u00A0Barokah Abadi Mulialand (PT.\u00A0BAM)",
+  developerShort: "PT.\u00A0BAM",
   whatsappDisplay: "0811 2049 804",
   whatsappE164: "628112049804",
   instagramHandle: "@barokahregency",
   instagramUrl: "https://instagram.com/barokahregency",
-  address:
-    "Desa Cinanjung, Kec. Tanjungsari, Kab. Sumedang, Jawa Barat",
+  address: "Desa Cinanjung, Kec. Tanjungsari, Kab. Sumedang, Jawa Barat",
   galleryHours: "Setiap Hari, 08.00 – 17.00 WIB",
   googleMapsUrl: "https://maps.app.goo.gl/Kxtxmj7ZseKdZGjr9",
-  googleMapsEmbedUrl:
-    "https://www.google.com/maps?q=-6.916487,107.7993405&z=17&output=embed",
-  // shortcut: calibrated to actual files in public/images/ (uses logo-pt-bam-transparan.png)
+  // shortcut: immutable Cache-Control in vercel.json means any updated image must use a new filename
   assets: {
-    logoBarokah: "/images/logo-barokah-regency.png",
-    logoDeveloper: "/images/logo-pt-bam-transparan.png",
-    logoBtn: "/images/logo-btn.png",
-    logoBtnSyariah: "/images/logo-btn-syariah.png",
-    logoTapera: "/images/logo-tapera.png",
+    logoBarokah: "/images/logo-barokah-regency.webp",
+    logoDeveloper: "/images/logo-pt-bam-transparan.webp",
+    logoBtn: "/images/logo-btn.webp",
+    logoBtnSyariah: "/images/logo-btn-syariah.webp",
+    logoTapera: "/images/logo-tapera.webp",
     hero: "/images/fasad-rumah.webp",
     facade: "/images/fasad-rumah.webp",
-    floorplan: "/images/denah-30-60.webp",
+    promoTv: "/images/smart-tv.webp",
   },
 } as const;
 
@@ -66,7 +64,7 @@ export const TOUR_CHECKPOINTS: TourCheckpoint[] = [
     stepNumber: 4,
     label: "Simulasi KPR",
     href: "#simulasi",
-    observedSectionIds: ["simulasi", "syarat-kpr"],
+    observedSectionIds: ["simulasi", "syarat-kpr", "faq"],
   },
   {
     id: "survei",
@@ -82,35 +80,35 @@ export const ADVANTAGES: AdvantageItem[] = [
     id: "lokasi-strategis",
     title: "Lokasi Strategis",
     description:
-      "Dekat kawasan pendidikan Jatinangor (UNPAD, ITB, IPDN) serta pusat aktivitas dan perdagangan harian.",
+      "Dekat kawasan kampus Jatinangor (UNPAD, ITB, IPDN) dan pusat perdagangan harian.",
     iconName: "MapPin",
   },
   {
     id: "akses-mudah",
-    title: "Akses Mudah",
+    title: "Akses Tol & Transportasi",
     description:
-      "Akses cepat menuju gerbang Tol Cisumdawu / Cileunyi serta dilalui jalur transportasi yang praktis.",
+      "Akses cepat ke gerbang Tol Cisumdawu / Pamulihan serta jalur angkutan utama.",
     iconName: "Route",
   },
   {
     id: "lingkungan-asri",
-    title: "Lingkungan Nyaman & Asri",
+    title: "Sejuk & 100% Bebas Banjir",
     description:
-      "Udara sejuk alami khas lereng bukit Cinanjung dengan kawasan tertata dan 100% bebas banjir.",
+      "Udara lereng bukit Cinanjung yang sejuk dengan kontur kawasan tertata.",
     iconName: "Trees",
   },
   {
     id: "fasilitas-lengkap",
-    title: "Fasilitas Tempat Ibadah & Sarana Umum",
+    title: "Masjid & One Gate System",
     description:
-      "Dilengkapi Masjid, One Gate System, keamanan 24 jam, jalan paving, drainase tertutup, dan taman kawasan.",
+      "Masjid kawasan, keamanan 24 jam, jalan paving, drainase tertutup, dan taman.",
     iconName: "Building2",
   },
   {
     id: "desain-investasi",
-    title: "Desain Rumah Minimalis & Investasi Menarik",
+    title: "Desain Scandinavian 30/60",
     description:
-      "Fasad modern Tipe 30/60 yang fungsional sekaligus bernilai investasi tinggi di koridor berkembang Jatinangor.",
+      "Fasad modern minimalis dengan prospek nilai sewa dan investasi di koridor Jatinangor.",
     iconName: "Home",
   },
 ];
@@ -143,20 +141,20 @@ export const LOCATION_LANDMARKS: LocationLandmark[] = [
   {
     id: "koridor-industri",
     minutes: 32,
-    label: "Koridor Industri / PT. WIN Distribusi Nusantara",
+    label: "Koridor Industri / PT.\u00A0WIN Distribusi Nusantara",
     category: "Kawasan Kerja",
   },
 ];
 
-// Coordinates calibrated directly to the layout of public/images/denah-30-60.webp (917x663)
+// shortcut: room dimensions and rects calibrated to the 600x1000 cm lot in the developer CAD (KT 2,28x3,00; KM 1,30x2,00; Dapur 2,18x2,00; R. Keluarga 2,9x3,0); update if as-built layout changes
 export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
   {
     id: "ruang-tamu",
     name: "Ruang Keluarga",
     shortLabel: "R. Keluarga",
-    dimensions: "3.0 × 3.2 m",
+    dimensions: "2,9 × 3,0 m",
     functionSummary:
-      "Ruang keluarga sekaligus ruang tamu utama dengan tata letak lega tanpa sekat kaku.",
+      "Ruang keluarga sekaligus ruang tamu utama dengan akses langsung dari teras depan tanpa sekat kaku.",
     materials: [
       "Lantai keramik 30×30 putih / 40×40",
       "Dinding hebel plester aci finish cat",
@@ -164,20 +162,19 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
     ],
     images: [
       {
-        src: "/images/inspirasi-ruang-keluarga.jpg",
+        src: "/images/inspirasi-ruang-keluarga.webp",
         alt: "Inspirasi desain ruang keluarga Rumah Tipe 30/60 Barokah Regency",
       },
     ],
-    xPercent: 49,
-    yPercent: 45,
+    rect: { x: 210, y: 440, w: 390, h: 220 },
   },
   {
     id: "kamar-tidur-1",
     name: "Kamar Tidur 1 (Utama)",
     shortLabel: "KT Utama",
-    dimensions: "3.0 × 2.8 m",
+    dimensions: "2,3 × 3,0 m",
     functionSummary:
-      "Kamar tidur utama yang nyaman untuk ranjang ukuran queen dan lemari pakaian.",
+      "Kamar tidur utama yang proporsional untuk ranjang double/queen dan lemari pakaian.",
     materials: [
       "Lantai keramik 30×30 putih / 40×40",
       "Kusen & daun jendela kayu mahoni",
@@ -185,20 +182,19 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
     ],
     images: [
       {
-        src: "/images/inspirasi-kamar-utama.jpg",
+        src: "/images/inspirasi-kamar-utama.webp",
         alt: "Inspirasi desain kamar tidur utama Rumah Tipe 30/60 Barokah Regency",
       },
     ],
-    xPercent: 35,
-    yPercent: 25,
+    rect: { x: 0, y: 160, w: 230, h: 280 },
   },
   {
     id: "kamar-tidur-2",
     name: "Kamar Tidur 2 (Anak)",
     shortLabel: "KT Anak",
-    dimensions: "2.7 × 2.5 m",
+    dimensions: "2,3 × 3,0 m",
     functionSummary:
-      "Kamar tidur kedua untuk anak atau ruang kerja yang mendapat pencahayaan alami.",
+      "Kamar tidur kedua untuk anak atau ruang kerja dengan pencahayaan alami.",
     materials: [
       "Lantai keramik 30×30 putih / 40×40",
       "Dinding hebel plester aci finish cat",
@@ -206,55 +202,53 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
     ],
     images: [
       {
-        src: "/images/inspirasi-kamar-anak.jpg",
+        src: "/images/inspirasi-kamar-anak.webp",
         alt: "Inspirasi desain kamar tidur anak Rumah Tipe 30/60 Barokah Regency",
       },
     ],
-    xPercent: 53,
-    yPercent: 25,
+    rect: { x: 370, y: 160, w: 230, h: 280 },
   },
   {
     id: "kamar-mandi",
     name: "Kamar Mandi",
     shortLabel: "KM",
-    dimensions: "1.5 × 1.5 m",
+    dimensions: "1,3 × 2,0 m",
     functionSummary:
-      "Kamar mandi kompak di area tengah yang mudah diakses dari kedua kamar tidur maupun ruang tengah.",
+      "Kamar mandi di area tengah yang praktis diakses dari kedua kamar tidur maupun ruang keluarga.",
     materials: [
       "Sanitair kloset jongkok",
       "Lantai & dinding keramik anti-slip",
-      "Sumber air artesis / sible bersih",
+      "Sumber air artesis / submersible bersih",
     ],
     images: [
       {
-        src: "/images/inspirasi-kamar-mandi.jpg",
+        src: "/images/inspirasi-kamar-mandi.webp",
         alt: "Inspirasi desain kamar mandi Rumah Tipe 30/60 Barokah Regency",
         objectPosition: "50% 62%",
       },
     ],
-    xPercent: 44,
-    yPercent: 21,
+    rect: { x: 230, y: 160, w: 140, h: 210 },
   },
   {
     id: "dapur",
-    name: "Dapur & Sisa Tanah Belakang",
+    name: "Dapur & Area Belakang",
     shortLabel: "Dapur",
-    dimensions: "Area Dapur & Pengembangan",
+    dimensions: "2,2 × 2,0 m + Area Terbuka",
     functionSummary:
-      "Zona dapur fungsional dengan akses pintu ke area terbuka untuk sirkulasi udara dan pengembangan ruang.",
+      "Zona dapur dengan akses pintu ke area terbuka belakang/samping untuk sirkulasi udara, cuci jemur, dan pengembangan ruang.",
     materials: [
       "Titik instalasi air bersih & pembuangan",
-      "Akses langsung ke area terbuka/belakang",
+      "Akses langsung ke area terbuka belakang/samping",
       "Fleksibel untuk meja dapur & ruang cuci",
     ],
     images: [
       {
-        src: "/images/inspirasi-dapur.jpg",
+        src: "/images/inspirasi-dapur.webp",
         alt: "Inspirasi desain dapur Rumah Tipe 30/60 Barokah Regency",
       },
     ],
-    xPercent: 38,
-    yPercent: 42,
+    // Rear yard + kitchen service band along the top/rear edge so Pin 5 sits in the rear zone with zero pin overlap
+    rect: { x: 0, y: 0, w: 600, h: 160 },
   },
 ];
 
@@ -266,18 +260,18 @@ export const BUILDING_SPECS: BuildingSpec[] = [
   { label: "Plafon", value: "Gypsum" },
   { label: "Rangka Atap", value: "Baja ringan" },
   { label: "Penutup Atap", value: "Metal roof" },
-  { label: "Kusen & Daun Jendela", value: "Kayu mahoni" },
+  { label: "Kusen & Jendela", value: "Kayu mahoni" },
   { label: "Daun Pintu", value: "Kayu" },
   { label: "Sanitair", value: "Kloset jongkok" },
-  { label: "Sumber Air", value: "Artesis / Sible" },
-  { label: "Daya Listrik", value: "2200 VA" },
+  { label: "Sumber Air", value: "Artesis / Submersible" },
+  { label: "Daya Listrik", value: "2200 VA", highlight: true },
 ];
 
 export const KPR_SUMMARY = {
   sellingPrice: 166_000_000,
   downPayment: 1_620_000,
   interestRatePercent: 5,
-  interestRateLabel: "Bunga flat/tetap hingga lunas",
+  interestRateLabel: "Bunga flat 5% tetap hingga lunas",
 } as const;
 
 export const KPR_TENORS: KprTenorOption[] = [
@@ -300,31 +294,71 @@ export const KPR_TENORS: KprTenorOption[] = [
   },
 ];
 
+// shortcut: residual Rp 3.380.000 bundles remaining akad/BPHTB/insurance/escrow costs to reconcile Rp 10.000.000 total; split into exact developer line items once pricelist sheet is confirmed
 export const COST_BREAKDOWN: CostBreakdownItem[] = [
-  { label: "DP Developer", value: "Rp 2.000.000" },
-  { label: "Biaya Proses Bank & Notaris", value: "Rp 3.000.000" },
   {
-    label: "Total Estimasi Biaya s/d Akad",
-    value: "Rp 10.000.000",
-    highlight: true,
+    label: "Uang Muka (DP Subsidi FLPP)",
+    amount: KPR_SUMMARY.downPayment,
+    note: "Sesuai simulasi KPR FLPP di atas",
   },
-  { label: "Kelebihan Tanah Sudut / Hook", value: "Rp 1.500.000 / m²" },
+  {
+    label: "Booking Fee & Administrasi Developer",
+    amount: 2_000_000,
+  },
+  {
+    label: "Biaya Proses Bank & Notaris",
+    amount: 3_000_000,
+  },
+  {
+    label: "Estimasi BPHTB, Asuransi, AJB & Saldo Mengendap",
+    amount: 3_380_000,
+    note: "Menyesuaikan hasil verifikasi bank saat akad",
+  },
 ];
+
+export const HOOK_LAND_PRICE_PER_SQM = 1_500_000;
 
 export const GENERAL_TERMS: string[] = [
   "Pelunasan uang muka maksimal 2 hari sebelum Akad Kredit.",
   "Penyerahan kelengkapan persyaratan maksimal 7 hari setelah masuk uang muka.",
-  "Pembatalan jual beli dikenakan biaya administrasi Rp 1.000.000 dari uang muka.",
+  "Pembatalan jual beli dikenakan biaya administrasi Rp\u00A01.000.000 dari uang muka.",
 ];
 
 export const OFFICIAL_BANK_ACCOUNT = {
   bankName: "Bank BTN Bandung",
-  accountHolder: "PT. BAROKAH ABADI MULIALAND",
+  accountHolder: "PT.\u00A0BAROKAH ABADI MULIALAND",
   accountNumber: "00455.01.30.000059.1",
-  receiptEntity: "JATINANGOR BAROKAH REGENCY (JBR)",
+  receiptEntity: "Barokah Regency Jatinangor",
   securityNote:
-    "Bukti pembayaran sah hanya melalui kwitansi resmi JATINANGOR BAROKAH REGENCY (JBR). Manajemen tidak bertanggung jawab atas transfer ke rekening pribadi.",
+    "Bukti pembayaran sah hanya melalui kwitansi resmi Barokah Regency Jatinangor (PT.\u00A0Barokah Abadi Mulialand). Manajemen tidak bertanggung jawab atas transfer ke rekening pribadi.",
 } as const;
+
+export const FLPP_FAQ: FaqItem[] = [
+  {
+    id: "syarat-flpp",
+    question: "Siapa saja yang memenuhi syarat KPR Subsidi FLPP?",
+    answer:
+      "WNI berusia minimal 21 tahun (atau sudah menikah), belum pernah memiliki rumah maupun menerima subsidi perumahan pemerintah, memiliki penghasilan tetap/usaha sesuai batas penghasilan FLPP yang berlaku, serta lolos pengecekan SLIK OJK. Tim marketing membantu cek kelayakan gratis via WhatsApp.",
+  },
+  {
+    id: "total-biaya-akad",
+    question: "Berapa total estimasi biaya awal hingga akad kredit?",
+    answer:
+      "Total estimasi biaya hingga akad adalah Rp\u00A010.000.000 yang mencakup Uang Muka FLPP (Rp\u00A01.620.000), Booking Fee & Administrasi Developer (Rp\u00A02.000.000), Biaya Proses Bank & Notaris (Rp\u00A03.000.000), serta estimasi BPHTB, asuransi, AJB, dan saldo mengendap (Rp\u00A03.380.000). Kelebihan tanah sudut/hook bersifat opsional.",
+  },
+  {
+    id: "bunga-flat",
+    question: "Apakah angsuran KPR FLPP benar-benar tetap sampai lunas?",
+    answer:
+      "Ya. Program KPR FLPP subsidi pemerintah menggunakan suku bunga flat/tetap 5% per tahun hingga masa tenor berakhir (10, 15, atau 20 tahun), sehingga nominal cicilan bulanan tidak naik mengikuti fluktuasi bunga pasar.",
+  },
+  {
+    id: "proses-serah-terima",
+    question: "Bagaimana alur dari survei lokasi hingga serah terima kunci?",
+    answer:
+      "Dimulai dari survei unit contoh di Cinanjung dan pemilihan kavling, dilanjutkan pengumpulan berkas maksimal 7 hari setelah uang muka, verifikasi & wawancara Bank BTN / BTN Syariah, Akad Kredit, hingga serah terima kunci sesuai jadwal kesiapan blok unit.",
+  },
+];
 
 export const KPR_DOCUMENTS_MAP: Record<string, KprDocumentItem> = {
   "ktp-kk": {
