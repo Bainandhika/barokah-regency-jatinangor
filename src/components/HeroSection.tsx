@@ -39,7 +39,7 @@ export function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex-1 flex flex-col w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-4 pb-10 sm:pt-5 sm:pb-12 lg:pt-6 lg:pb-10">
+      <div className="relative z-10 flex-1 flex flex-col w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-4 pb-28 sm:pt-5 lg:pt-6 lg:pb-10">
         <h1 className="sr-only">Barokah Regency Jatinangor</h1>
 
         <div className="flex-1 flex flex-col items-start lg:flex-row lg:items-stretch lg:justify-between gap-6 lg:gap-6 xl:gap-8">
@@ -47,7 +47,7 @@ export function HeroSection() {
             <p className="text-lg sm:text-xl lg:text-[1.375rem] text-white/90 text-justify leading-relaxed sm:w-0 sm:min-w-full">
               Kini Anda bisa punya rumah sendiri dengan cicilan ringan setara mengontrak setiap bulan. Wujudkan hunian ideal untuk keluarga di{" "}
               <span
-                className="inline font-display font-extrabold text-primary bg-white/75 backdrop-blur-sm rounded-md px-2 py-0.5 tracking-wider shadow-sm box-decoration-clone"
+                className="inline-block font-display font-extrabold text-primary bg-[#fbf9f4] rounded-md px-2 py-0.5 tracking-wider shadow-sm"
                 style={{ fontVariantCaps: "small-caps" }}
               >
                 Barokah Regency Jatinangor
