@@ -4,9 +4,9 @@ import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
 import { KprConsultationSection } from "@/components/KprConsultationSection";
 import { LocationSection } from "@/components/LocationSection";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { Navbar } from "@/components/Navbar";
 import { SiteVisitProvider } from "@/components/SiteVisitContext";
-import { TourNavigator } from "@/components/TourNavigator";
 import { UnitTourSection } from "@/components/UnitTourSection";
 import { TOUR_CHECKPOINTS } from "@/data/propertyData";
 
@@ -21,7 +21,7 @@ export default function HomePage() {
       </a>
 
       <Navbar checkpoints={TOUR_CHECKPOINTS} />
-      <TourNavigator checkpoints={TOUR_CHECKPOINTS} />
+      <MobileCtaBar />
 
       <main id="main-content" className="min-h-screen bg-background text-on-surface">
         <HeroSection />
