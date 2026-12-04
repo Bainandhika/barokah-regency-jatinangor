@@ -1,168 +1,101 @@
 import Image from "next/image";
-import {
-  ArrowRight,
-  Bath,
-  BedDouble,
-  CarFront,
-  CheckCircle2,
-  Gift,
-  Home,
-  Sofa,
-} from "lucide-react";
-import { SITE_CONFIG } from "@/data/propertyData";
-import { buildSurveiWhatsAppUrl } from "@/lib/whatsapp";
+import { ArrowRight, Gift } from "lucide-react";
+import { KPR_TENORS, SITE_CONFIG } from "@/data/propertyData";
+import { buildSurveiWhatsAppUrl, formatRupiah } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
-const QUICK_UNIT_HIGHLIGHTS = [
-  { label: "Gaya Scandinavian", icon: Home },
-  { label: "2 Kamar Tidur", icon: BedDouble },
-  { label: "1 Kamar Mandi", icon: Bath },
-  { label: "Ruang Keluarga", icon: Sofa },
-  { label: "Carport Luas", icon: CarFront },
-] as const;
+const FAVORITE_TENOR =
+  KPR_TENORS.find((tenor) => tenor.isFavorite) ??
+  KPR_TENORS[KPR_TENORS.length - 1];
 
 export function HeroSection() {
   return (
     <section
       id="beranda"
-      className="relative flex flex-col min-h-[calc(100svh-5rem)] w-full overflow-hidden bg-on-surface scroll-mt-24"
+      className="relative flex flex-col lg:min-h-[calc(100svh-5rem)] w-full overflow-hidden bg-on-surface scroll-mt-24"
     >
-      <Image
-        src={SITE_CONFIG.assets.hero}
-        alt="Kawasan Perumahan Barokah Regency Jatinangor"
-        fill
-        preload
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-on-surface/90 via-on-surface/70 to-on-surface/35 pointer-events-none"
-        aria-hidden="true"
-      />
+      {/* Mobile: visible facade band above copy; Desktop: full-bleed background */}
+      <div className="relative h-48 sm:h-64 w-full shrink-0 lg:absolute lg:inset-0 lg:h-full">
+        <Image
+          src={SITE_CONFIG.assets.hero}
+          alt="Fasad unit rumah subsidi Tipe 30/60 Barokah Regency Jatinangor"
+          fill
+          loading="eager"
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover object-[50%_58%] lg:object-center"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-on-surface to-transparent lg:hidden"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none hidden lg:block absolute inset-0 bg-gradient-to-r from-on-surface/92 via-on-surface/72 to-on-surface/25"
+          aria-hidden="true"
+        />
+      </div>
 
-      <div className="relative z-10 flex-1 flex flex-col w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-4 pb-28 sm:pt-5 lg:pt-6 lg:pb-10">
-        <h1 className="sr-only">Barokah Regency Jatinangor</h1>
+      <div className="relative z-10 flex-1 flex flex-col w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-3 pb-10 sm:pt-5 lg:py-12">
+        <div className="flex-1 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-8">
+          <div className="w-full max-w-2xl flex flex-col gap-3 sm:gap-4">
+            <span className="inline-flex items-center self-start rounded-full bg-white/12 border border-white/25 px-3 py-1 text-xs font-bold tracking-wide uppercase text-white">
+              Rumah Subsidi {SITE_CONFIG.unitTypeLabel} · KPR FLPP BTN
+            </span>
 
-        <div className="flex-1 flex flex-col items-start lg:flex-row lg:items-stretch lg:justify-between gap-6 lg:gap-6 xl:gap-8">
-          <div className="w-full sm:w-fit max-w-full lg:min-w-0 flex flex-col gap-8 sm:gap-10 lg:gap-12">
-            <p className="text-lg sm:text-xl lg:text-[1.375rem] text-white/90 text-justify leading-relaxed sm:w-0 sm:min-w-full">
-              Kini Anda bisa punya rumah sendiri dengan cicilan ringan setara mengontrak setiap bulan. Wujudkan hunian ideal untuk keluarga di{" "}
-              <span
-                className="inline-block font-display font-extrabold text-primary bg-[#fbf9f4] rounded-md px-2 py-0.5 tracking-wider shadow-sm"
-                style={{ fontVariantCaps: "small-caps" }}
-              >
-                Barokah Regency Jatinangor
-              </span>{" "}
-              dengan suasana kawasan sejuk, lingkungan asri, bebas banjir, serta keamanan satu gerbang. Nikmati pula akses cepat menuju kawasan kampus Jatinangor, pintu Tol Cisumdawu, dan pusat aktivitas harian untuk kenyamanan tinggal maupun investasi masa depan.
+            <h1 className="font-display text-[1.625rem] sm:text-4xl lg:text-5xl font-bold text-white leading-[1.15] tracking-tight text-left">
+              Rumah Subsidi di Jatinangor, Cicilan Mulai Rp&nbsp;1&nbsp;Jutaan
+            </h1>
+
+            <p className="text-sm sm:text-base lg:text-lg text-white/90 text-left leading-snug max-w-xl">
+              Tipe 30/60 · 2 kamar tidur · KPR FLPP bunga 5% tetap sampai lunas.
+              Sejuk, bebas banjir, dekat kampus &amp; Tol Cisumdawu.
             </p>
 
-            <div className="w-full space-y-4 sm:space-y-5 lg:mt-auto">
-              <div className="relative w-full rounded-2xl p-4 sm:p-6">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-r from-secondary/95 via-secondary/60 to-transparent backdrop-blur-md"
-                style={{
-                  maskImage:
-                    "linear-gradient(to right, black 55%, transparent 100%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to right, black 55%, transparent 100%)",
-                }}
-              />
+            <p className="text-sm sm:text-base text-white/90 tabular-nums">
+              Cicilan flat mulai{" "}
+              <strong className="text-white font-extrabold">
+                {formatRupiah(FAVORITE_TENOR.monthlyInstallment)}/bln
+              </strong>{" "}
+              <span className="text-white/75">
+                (tenor {FAVORITE_TENOR.years} tahun)
+              </span>
+            </p>
 
-              <div className="relative space-y-4">
-                <div className="rounded-2xl bg-gradient-to-r from-primary to-primary-container px-6 py-6 sm:px-8 sm:py-8 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 sm:gap-6">
-                  <p
-                    className="text-2xl sm:text-3xl lg:text-[2.125rem] xl:text-4xl font-extrabold uppercase tracking-wide leading-tight text-white"
-                    style={{
-                      WebkitTextStroke: "5px var(--color-secondary)",
-                      paintOrder: "stroke fill",
-                    }}
-                  >
-                    <span className="block">CICILAN FLAT</span>
-                    <span className="block">SAMPAI LUNAS!</span>
-                  </p>
+            <div className="pt-1 space-y-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+                <a
+                  href={buildSurveiWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-12 inline-flex items-center justify-center gap-2 bg-emerald-cta hover:bg-primary text-white rounded-xl px-6 py-3 text-sm sm:text-base font-bold transition shadow-md"
+                >
+                  <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                  <span>Jadwalkan Survei via&nbsp;WhatsApp</span>
+                </a>
 
-                  <span className="inline-flex items-center justify-center rounded-xl bg-secondary px-5 py-3 sm:px-6 sm:py-3.5 text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight text-white shadow-sm self-start sm:self-center whitespace-nowrap">
-                    MULAI 1jt-an
-                  </span>
-                </div>
+                <p className="text-xs text-white/75 text-center sm:hidden">
+                  Gratis &amp; tanpa komitmen · Dibalas setiap hari 08.00–17.00 WIB
+                </p>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-amber-warning-bg/95 text-on-surface border border-secondary/50 px-3 py-1 text-xs font-bold tracking-wide">
-                    <span>RUMAH SUBSIDI {SITE_CONFIG.unitTypeLabel}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-white/60 text-primary px-3 py-1 text-xs font-semibold tracking-wide">
-                    <CheckCircle2
-                      className="h-3.5 w-3.5 text-secondary shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>LOKASI STRATEGIS</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-white/60 text-primary px-3 py-1 text-xs font-semibold tracking-wide">
-                    <CheckCircle2
-                      className="h-3.5 w-3.5 text-secondary shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>DAERAH SEJUK CINANJUNG</span>
-                  </span>
-                </div>
-
-                <div className="pt-3 border-t border-white/25 flex flex-wrap sm:justify-between gap-2">
-                  {QUICK_UNIT_HIGHLIGHTS.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <span
-                        key={item.label}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-surface-container-low border border-outline-variant/80 px-3 py-1.5 text-xs font-semibold text-on-surface"
-                      >
-                        <Icon
-                          className="h-3.5 w-3.5 text-primary shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{item.label}</span>
-                      </span>
-                    );
-                  })}
-                </div>
+                <a
+                  href="#tipe-unit"
+                  className="min-h-11 inline-flex items-center justify-center gap-2 text-white/90 hover:text-white lg:border lg:border-white/70 lg:bg-white/10 lg:backdrop-blur-sm lg:hover:bg-white lg:hover:text-primary rounded-xl px-4 lg:px-6 py-2.5 text-sm sm:text-base font-semibold lg:font-bold transition"
+                >
+                  <span>Lihat denah &amp; unit</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
               </div>
-            </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <a
-                href={buildSurveiWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sm:flex-1 inline-flex items-center justify-center gap-2 bg-emerald-cta hover:bg-primary text-white rounded-xl px-6 py-3.5 text-sm sm:text-base font-bold transition shadow-md"
-              >
-                <Image
-                  src="/images/logo-whatsapp.png"
-                  alt=""
-                  width={20}
-                  height={20}
-                  aria-hidden="true"
-                  className="h-5 w-5 shrink-0 object-contain"
-                />
-                <span>Jadwalkan survei lokasi</span>
-              </a>
-
-              <a
-                href="#tipe-unit"
-                className="sm:flex-1 inline-flex items-center justify-center gap-2 border border-white/75 bg-white/10 backdrop-blur-sm text-white hover:bg-white hover:text-primary rounded-xl px-6 py-3.5 text-sm sm:text-base font-bold transition"
-              >
-                <span>Mulai kunjungan virtual</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
-              </div>
+              <p className="hidden sm:block text-xs text-white/75">
+                Gratis &amp; tanpa komitmen · Dibalas setiap hari 08.00–17.00 WIB
+              </p>
             </div>
           </div>
 
           <aside
             aria-label="Promo Hadiah Menarik Pembelian Rumah"
-            className="relative w-full sm:max-w-md lg:w-60 xl:w-[370px] lg:shrink-0 lg:self-start overflow-hidden rounded-2xl border border-secondary/75 bg-gradient-to-br from-primary/95 via-on-surface/90 to-primary-container/95 px-4 py-3 sm:px-5 sm:py-3.5 shadow-2xl backdrop-blur-md"
+            className="relative w-full sm:max-w-md lg:w-72 xl:w-[360px] lg:shrink-0 lg:self-end overflow-hidden rounded-2xl border border-secondary-light/60 bg-gradient-to-br from-primary/95 via-on-surface/95 to-primary-container/95 px-4 py-3 sm:px-5 sm:py-3.5 shadow-xl"
           >
-            <div
-              className="pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-secondary/30 blur-2xl"
-              aria-hidden="true"
-            />
             <div
               className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-secondary via-amber-300 to-secondary"
               aria-hidden="true"
@@ -174,7 +107,7 @@ export function HeroSection() {
                   <Gift className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>Promo Spesial</span>
                 </span>
-                <p className="text-sm sm:text-base lg:text-sm xl:text-base font-extrabold uppercase leading-tight tracking-wide text-white drop-shadow-sm">
+                <p className="text-sm sm:text-base lg:text-sm xl:text-base font-extrabold uppercase leading-tight tracking-wide text-white">
                   DAPATKAN <span className="text-amber-300">HADIAH MENARIK</span>{" "}
                   PADA PEMBELIAN RUMAH
                 </p>
@@ -183,18 +116,14 @@ export function HeroSection() {
                 </p>
               </div>
 
-              <div className="relative w-28 sm:w-32 lg:w-full xl:w-32 shrink-0 aspect-[16/9] flex items-center justify-center">
-                <div
-                  className="pointer-events-none absolute inset-2 rounded-full bg-secondary/25 blur-xl"
-                  aria-hidden="true"
-                />
+              <div className="relative w-24 sm:w-28 lg:w-full xl:w-28 shrink-0 aspect-[400/264] flex items-center justify-center">
                 <Image
-                  src="/images/smart-tv.png"
+                  src={SITE_CONFIG.assets.promoTv}
                   alt="Ilustrasi hadiah Smart TV untuk pembelian rumah"
-                  width={940}
-                  height={620}
-                  sizes="(min-width: 1280px) 128px, (min-width: 1024px) 200px, 128px"
-                  className="relative h-full w-full object-contain scale-[1.2] drop-shadow-[0_10px_18px_rgba(0,0,0,0.55)]"
+                  width={400}
+                  height={264}
+                  sizes="(min-width: 1280px) 112px, (min-width: 1024px) 240px, 112px"
+                  className="relative h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.55)]"
                 />
               </div>
             </div>
