@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { CheckCircle2, Circle, Sparkles } from "lucide-react";
 import { formatRupiah } from "@/lib/whatsapp";
 import type { KprTenorOption } from "@/types/property";
 import { useSiteVisit } from "./SiteVisitContext";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 interface KprSimulatorProps {
   sellingPrice: number;
@@ -28,7 +28,7 @@ export function KprSimulator({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl bg-surface-container-lowest border border-outline-variant shadow-sm p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:divide-x sm:divide-outline-variant">
+      <div className="rounded-3xl bg-surface-container-lowest border border-outline-variant shadow-sm p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:divide-x sm:divide-outline-variant">
         <div className="space-y-1 sm:pr-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
             Harga Jual Resmi
@@ -40,7 +40,7 @@ export function KprSimulator({
 
         <div className="space-y-1 sm:px-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-outline-variant">
           <p className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
-            Uang Muka (DP)
+            Uang Muka (DP FLPP)
           </p>
           <p className="text-xl sm:text-2xl font-extrabold text-primary tabular-nums">
             {formatRupiah(downPayment)},-
@@ -63,11 +63,11 @@ export function KprSimulator({
             Pilih Simulasi Tenor Angsuran
           </h3>
           <p className="text-xs sm:text-sm text-on-surface-variant">
-            Ketuk kartu tenor untuk memperbarui estimasi konsultasi WhatsApp
+            Ketuk kartu tenor untuk menyertakan estimasi ke pesan WhatsApp
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
           {tenors.map((option) => {
             const isSelected = option.years === selectedTenor;
 
@@ -79,18 +79,18 @@ export function KprSimulator({
                 onClick={() => setSelectedTenor(option.years)}
                 className={
                   isSelected
-                    ? "rounded-2xl p-5 text-left transition cursor-pointer bg-surface-container-lowest border-2 border-primary shadow-md ring-2 ring-primary/10 flex flex-col justify-between gap-4"
-                    : "rounded-2xl p-5 text-left transition cursor-pointer bg-surface-container-lowest border border-outline-variant shadow-sm hover:border-primary/60 flex flex-col justify-between gap-4"
+                    ? "rounded-2xl p-4 sm:p-5 text-left transition cursor-pointer bg-surface-container-lowest border-2 border-primary shadow-md ring-2 ring-primary/10 flex flex-col justify-between gap-3.5"
+                    : "rounded-2xl p-4 sm:p-5 text-left transition cursor-pointer bg-surface-container-lowest border border-outline-variant shadow-xs hover:border-primary/60 flex flex-col justify-between gap-3.5"
                 }
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1.5">
+                  <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-base font-bold text-on-surface tabular-nums">
                         {option.years} Tahun ({option.months} bln)
                       </span>
                       {option.badgeText ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary text-white text-xs font-bold px-3 py-1">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary text-white text-xs font-bold px-2.5 py-0.5">
                           <Sparkles className="h-3 w-3" aria-hidden="true" />
                           {option.badgeText}
                         </span>
@@ -118,7 +118,7 @@ export function KprSimulator({
                   <span className="text-2xl font-extrabold text-primary tabular-nums">
                     {formatRupiah(option.monthlyInstallment)}
                   </span>
-                  <span className="text-xs font-semibold text-on-surface-variant">
+                  <span className="text-xs font-semibold text-on-surface-variant whitespace-nowrap">
                     / bulan
                   </span>
                 </div>
@@ -134,7 +134,7 @@ export function KprSimulator({
             Ringkasan Simulasi Terpilih
           </p>
           <p className="text-sm sm:text-base font-bold text-on-surface tabular-nums">
-            Pilihan Anda: Tenor {selectedTenorOption.years} Tahun —{" "}
+            Tenor {selectedTenorOption.years} Tahun —{" "}
             <span className="text-primary">
               {formatRupiah(selectedTenorOption.monthlyInstallment)}/bln
             </span>
@@ -145,17 +145,10 @@ export function KprSimulator({
           href={dynamicWhatsAppUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 bg-emerald-cta hover:bg-primary text-white rounded-xl px-5 py-3 text-sm font-bold transition shadow-sm shrink-0"
+          className="min-h-12 inline-flex items-center justify-center gap-2 bg-emerald-cta hover:bg-primary text-white rounded-xl px-5 py-3 text-sm font-bold transition shadow-sm shrink-0"
         >
-          <Image
-            src="/images/logo-whatsapp.png"
-            alt=""
-            width={16}
-            height={16}
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0 object-contain"
-          />
-          Konsultasi Simulasi Ini via WhatsApp
+          <WhatsAppIcon className="h-4 w-4 shrink-0" />
+          <span>Konsultasi Simulasi via&nbsp;WA</span>
         </a>
       </div>
     </div>
