@@ -5,26 +5,23 @@ import { useRef, useState } from "react";
 import {
   Camera,
   CheckCircle2,
-  Compass,
   Home,
   Layers,
-  Maximize2,
   Ruler,
 } from "lucide-react";
 import type { FloorplanHotspot } from "@/types/property";
 
 interface InteractiveUnitTourProps {
   hotspots: FloorplanHotspot[];
+  floorplanImage: string;
   facadeImage: string;
 }
 
 type UnitViewMode = "denah" | "fasad";
 
-const LOT_WIDTH_CM = 600;
-const LOT_DEPTH_CM = 1000;
-
 export function InteractiveUnitTour({
   hotspots,
+  floorplanImage,
   facadeImage,
 }: InteractiveUnitTourProps) {
   const [activeView, setActiveView] = useState<UnitViewMode>("denah");
@@ -126,121 +123,49 @@ export function InteractiveUnitTour({
                 <span className="tabular-nums">Kavling 6 × 10 m</span>
               </div>
 
-              {/* Proportional 600 × 1000 cm lot plan: each interactive room button fills its own room zone */}
-              <div className="mx-auto w-full max-w-[360px] sm:max-w-[400px]">
-                <div className="relative w-full aspect-[6/10] rounded-2xl overflow-hidden border-2 border-primary/80 bg-surface-container-low">
-                  {/* Non-interactive structural & yard zones */}
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      left: `${(230 / LOT_WIDTH_CM) * 100}%`,
-                      top: `${(370 / LOT_DEPTH_CM) * 100}%`,
-                      width: `${(140 / LOT_WIDTH_CM) * 100}%`,
-                      height: `${(70 / LOT_DEPTH_CM) * 100}%`,
-                    }}
-                    className="absolute bg-background/80 border-x border-primary/20 flex items-center justify-center text-[10px] font-semibold text-on-surface-variant"
-                  >
-                    Lorong
-                  </div>
+              {/* aspect-[1536/2752] matches denah-rumah.webp so pin percentages stay aligned */}
+              <div className="mx-auto w-full max-w-[380px] sm:max-w-[440px]">
+                <div className="relative w-full aspect-[1536/2752] rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-low">
+                  <Image
+                    src={floorplanImage}
+                    alt="Denah Tata Ruang 2D Rumah Tipe 30/60 Barokah Regency"
+                    fill
+                    sizes="(max-width: 640px) 380px, 440px"
+                    className="object-contain"
+                  />
 
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      left: "0%",
-                      top: `${(440 / LOT_DEPTH_CM) * 100}%`,
-                      width: `${(210 / LOT_WIDTH_CM) * 100}%`,
-                      height: `${(220 / LOT_DEPTH_CM) * 100}%`,
-                    }}
-                    className="absolute bg-surface-container-low border-t border-r border-primary/25 flex flex-col items-center justify-center p-1 text-center"
-                  >
-                    <span className="text-[11px] font-semibold text-on-surface-variant">
-                      Teras &amp; Akses
-                    </span>
-                    <span className="text-[10px] text-on-surface-variant/80">
-                      Samping
-                    </span>
-                  </div>
-
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      left: "0%",
-                      top: `${(660 / LOT_DEPTH_CM) * 100}%`,
-                      width: `${(300 / LOT_WIDTH_CM) * 100}%`,
-                      height: `${(340 / LOT_DEPTH_CM) * 100}%`,
-                    }}
-                    className="absolute bg-emerald-cta/10 border-t-2 border-r border-primary/30 flex flex-col items-center justify-center p-2 text-center"
-                  >
-                    <span className="text-xs font-bold text-primary">
-                      Taman Depan
-                    </span>
-                    <span className="text-[11px] text-on-surface-variant tabular-nums">
-                      3,0 × 2,8 m
-                    </span>
-                  </div>
-
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      left: `${(300 / LOT_WIDTH_CM) * 100}%`,
-                      top: `${(660 / LOT_DEPTH_CM) * 100}%`,
-                      width: `${(300 / LOT_WIDTH_CM) * 100}%`,
-                      height: `${(340 / LOT_DEPTH_CM) * 100}%`,
-                    }}
-                    className="absolute bg-on-surface/5 border-t-2 border-primary/30 flex flex-col items-center justify-center p-2 text-center"
-                  >
-                    <span className="text-xs font-bold text-on-surface">
-                      Carport
-                    </span>
-                    <span className="text-[11px] text-on-surface-variant tabular-nums">
-                      3,0 × 3,8 m
-                    </span>
-                  </div>
-
-                  {/* Interactive room buttons (visible text = accessible name, WCAG 2.5.3) */}
                   {hotspots.map((room, index) => {
                     const isSelected = room.id === selectedRoom?.id;
-                    const isRearBand = room.rect.y === 0;
                     return (
                       <button
                         key={room.id}
                         type="button"
                         onClick={() => handleSelectRoom(room.id, true)}
-                        aria-pressed={isSelected}
                         style={{
-                          left: `${(room.rect.x / LOT_WIDTH_CM) * 100}%`,
-                          top: `${(room.rect.y / LOT_DEPTH_CM) * 100}%`,
-                          width: `${(room.rect.w / LOT_WIDTH_CM) * 100}%`,
-                          height: `${(room.rect.h / LOT_DEPTH_CM) * 100}%`,
+                          left: `${room.xPercent}%`,
+                          top: `${room.yPercent}%`,
                         }}
-                        className={`absolute p-1.5 sm:p-2 border transition cursor-pointer flex flex-col items-center justify-center text-center gap-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
-                          isSelected
-                            ? "z-20 bg-primary text-white border-primary shadow-inner"
-                            : isRearBand
-                              ? "z-10 bg-amber-warning-bg text-on-surface border-primary/35 hover:bg-primary/10"
-                              : "z-10 bg-surface-container-lowest text-on-surface border-primary/35 hover:bg-primary/10"
+                        title={`${index + 1}. ${room.shortLabel}`}
+                        aria-label={`Inspeksi ${room.name} (${room.dimensions})`}
+                        aria-pressed={isSelected}
+                        className={`absolute -translate-x-1/2 -translate-y-1/2 h-11 w-11 rounded-full flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                          isSelected ? "z-20" : "z-10"
                         }`}
                       >
                         <span
-                          className={`inline-flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full text-[11px] font-extrabold tabular-nums ${
+                          aria-hidden="true"
+                          className={`absolute h-8 w-8 sm:h-9 sm:w-9 rounded-full animate-ping motion-reduce:animate-none ${
+                            isSelected ? "bg-primary/45" : "bg-secondary/45"
+                          }`}
+                        />
+                        <span
+                          className={`relative inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full text-xs font-extrabold tabular-nums ring-2 ring-white shadow-md transition ${
                             isSelected
-                              ? "bg-white text-primary"
-                              : "bg-secondary text-white"
+                              ? "bg-primary text-white scale-110 ring-4 shadow-lg"
+                              : "bg-secondary text-white hover:bg-primary"
                           }`}
                         >
                           {index + 1}
-                        </span>
-                        <span className="text-[11px] sm:text-xs font-bold leading-tight">
-                          {room.shortLabel}
-                        </span>
-                        <span
-                          className={`text-[10px] sm:text-[11px] font-medium leading-tight tabular-nums ${
-                            isSelected
-                              ? "text-white/90"
-                              : "text-on-surface-variant"
-                          }`}
-                        >
-                          {room.dimensions}
                         </span>
                       </button>
                     );
@@ -257,7 +182,7 @@ export function InteractiveUnitTour({
                     className="h-2.5 w-2.5 rounded-full bg-secondary inline-block"
                     aria-hidden="true"
                   />
-                  <span>{hotspots.length} Ruangan Interaktif</span>
+                  <span>Ketuk pin 1–{hotspots.length} untuk detail</span>
                 </span>
               </div>
             </div>
@@ -305,7 +230,7 @@ export function InteractiveUnitTour({
           >
             <div className="pb-3 border-b border-outline-variant/70 space-y-2.5">
               <div className="flex flex-nowrap overflow-x-auto gap-2 pb-1 snap-x">
-                {hotspots.map((room) => {
+                {hotspots.map((room, index) => {
                   const isSelected = room.id === selectedRoom.id;
                   return (
                     <button
@@ -319,7 +244,7 @@ export function InteractiveUnitTour({
                           : "min-h-11 shrink-0 snap-start inline-flex items-center gap-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary px-4 py-2 text-xs sm:text-sm font-semibold tabular-nums whitespace-nowrap transition cursor-pointer"
                       }
                     >
-                      <span>{room.shortLabel}</span>
+                      <span>{index + 1}. {room.shortLabel}</span>
                     </button>
                   );
                 })}
