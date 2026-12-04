@@ -21,40 +21,39 @@ export function AdvantagesSection() {
   return (
     <section
       id="keunggulan"
-      className="bg-surface-container-low py-14 md:py-20 scroll-mt-24"
+      className="bg-surface-container-low py-10 md:py-16 scroll-mt-24"
     >
-      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 space-y-10">
-        <div className="max-w-2xl space-y-3">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 space-y-7">
+        <div className="max-w-2xl space-y-2.5">
           <span className="inline-flex items-center rounded-full bg-primary/10 text-primary px-3.5 py-1 text-xs font-bold tracking-wide uppercase">
-            Checkpoint 1 • Suasana &amp; Keunggulan Kawasan
+            Checkpoint 1 • Keunggulan Kawasan
           </span>
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-on-surface leading-snug">
             Lingkungan Nyaman, Terjaga, &amp; Bernilai Investasi
           </h2>
           <p className="text-sm sm:text-base text-on-surface-variant">
             Dirancang untuk keluarga muda dan pekerja di koridor Jatinangor –
-            Sumedang yang mengutamakan ketenangan, aksesibilitas, dan legalitas
-            kawasan yang tertata.
+            Sumedang yang mengutamakan ketenangan dan aksesibilitas.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
           {ADVANTAGES.map((advantage) => {
             const Icon = ADVANTAGE_ICONS[advantage.iconName];
             return (
               <article
                 key={advantage.id}
-                className="rounded-2xl bg-surface-container-lowest border border-outline-variant shadow-sm hover:border-primary hover:shadow-md transition p-6 flex flex-col gap-4"
+                className="rounded-2xl bg-surface-container-lowest border border-outline-variant shadow-xs hover:border-primary transition p-4 flex items-start gap-3.5"
               >
-                <div className="h-11 w-11 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <div className="h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
 
-                <div className="space-y-2">
-                  <h3 className="text-lg font-bold text-on-surface leading-snug">
+                <div className="min-w-0 space-y-1">
+                  <h3 className="text-base font-bold text-on-surface leading-snug">
                     {advantage.title}
                   </h3>
-                  <p className="text-sm text-on-surface-variant leading-relaxed">
+                  <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
                     {advantage.description}
                   </p>
                 </div>
