@@ -14,7 +14,7 @@ const rupiahNumberFormatter = new Intl.NumberFormat("id-ID", {
 });
 
 export function formatRupiah(amount: number): string {
-  return `Rp ${rupiahNumberFormatter.format(Math.round(amount))}`;
+  return `Rp\u00A0${rupiahNumberFormatter.format(Math.round(amount))}`;
 }
 
 export function buildSurveiWhatsAppUrl(
@@ -30,7 +30,9 @@ export function buildSurveiWhatsAppUrl(
       context.monthlyInstallment !== undefined
         ? ` (${formatRupiah(context.monthlyInstallment)}/bln)`
         : "";
-    lines.push(`• Pilihan simulasi KPR: Tenor ${context.tenorYears} Tahun${installmentText}`);
+    lines.push(
+      `• Pilihan simulasi KPR: Tenor ${context.tenorYears} Tahun${installmentText}`,
+    );
   }
 
   if (context?.professionLabel) {
@@ -38,17 +40,31 @@ export function buildSurveiWhatsAppUrl(
       context.readyDocs !== undefined && context.totalDocs !== undefined
         ? ` — ${context.readyDocs}/${context.totalDocs} berkas siap`
         : "";
-    lines.push(`• Profil & kesiapan KPR: ${context.professionLabel}${docsText}`);
+    lines.push(
+      `• Profil & kesiapan KPR: ${context.professionLabel}${docsText}`,
+    );
   } else if (
     context?.readyDocs !== undefined &&
     context?.totalDocs !== undefined
   ) {
-    lines.push(`• Kesiapan berkas KPR: ${context.readyDocs}/${context.totalDocs} berkas siap`);
+    lines.push(
+      `• Kesiapan berkas KPR: ${context.readyDocs}/${context.totalDocs} berkas siap`,
+    );
   }
 
-  lines.push("Mohon informasi jadwal kunjungan & ketersediaan unitnya. Terima kasih.");
+  lines.push(
+    "Mohon informasi jadwal kunjungan & ketersediaan unitnya. Terima kasih.",
+  );
 
   return `https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(
     lines.join("\n"),
+  )}`;
+}
+
+export function buildSharelocWhatsAppUrl(): string {
+  const text =
+    "Halo Marketing Barokah Regency Jatinangor, mohon kirim shareloc Google Maps lokasi perumahan untuk survei. Terima kasih.";
+  return `https://wa.me/${SITE_CONFIG.whatsappE164}?text=${encodeURIComponent(
+    text,
   )}`;
 }
