@@ -15,6 +15,7 @@ export function UnitTourSection() {
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 space-y-8">
         <InteractiveUnitTour
           hotspots={FLOORPLAN_HOTSPOTS}
+          floorplanImage={SITE_CONFIG.assets.floorplan}
           facadeImage={SITE_CONFIG.assets.facade}
         />
 
