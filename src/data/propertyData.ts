@@ -35,6 +35,7 @@ export const SITE_CONFIG = {
     logoTapera: "/images/logo-tapera.webp",
     hero: "/images/fasad-rumah.webp",
     facade: "/images/fasad-rumah.webp",
+    floorplan: "/images/denah-rumah.webp",
     promoTv: "/images/smart-tv.webp",
   },
 } as const;
@@ -148,7 +149,7 @@ export const LOCATION_LANDMARKS: LocationLandmark[] = [
   },
 ];
 
-// shortcut: room dimensions and rects calibrated to the 600x1000 cm lot in the developer CAD (KT 2,28x3,00; KM 1,30x2,00; Dapur 2,18x2,00; R. Keluarga 2,9x3,0); update if as-built layout changes
+// Coordinates calibrated directly to public/images/denah-rumah.webp (1536×2752)
 export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
   {
     id: "ruang-tamu",
@@ -168,7 +169,8 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
         alt: "Inspirasi desain ruang keluarga Rumah Tipe 30/60 Barokah Regency",
       },
     ],
-    rect: { x: 210, y: 440, w: 390, h: 220 },
+    xPercent: 64,
+    yPercent: 47,
   },
   {
     id: "kamar-tidur-1",
@@ -188,7 +190,8 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
         alt: "Inspirasi desain kamar tidur utama Rumah Tipe 30/60 Barokah Regency",
       },
     ],
-    rect: { x: 0, y: 160, w: 230, h: 280 },
+    xPercent: 28,
+    yPercent: 22,
   },
   {
     id: "kamar-tidur-2",
@@ -208,7 +211,8 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
         alt: "Inspirasi desain kamar tidur anak Rumah Tipe 30/60 Barokah Regency",
       },
     ],
-    rect: { x: 370, y: 160, w: 230, h: 280 },
+    xPercent: 71,
+    yPercent: 22,
   },
   {
     id: "kamar-mandi",
@@ -229,18 +233,19 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
         objectPosition: "50% 62%",
       },
     ],
-    rect: { x: 230, y: 160, w: 140, h: 210 },
+    xPercent: 49,
+    yPercent: 20,
   },
   {
     id: "dapur",
-    name: "Dapur & Area Belakang",
+    name: "Dapur & Area Terbuka",
     shortLabel: "Dapur",
     dimensions: "2,2 × 2,0 m + Area Terbuka",
     functionSummary:
-      "Zona dapur dengan akses pintu ke area terbuka belakang/samping untuk sirkulasi udara, cuci jemur, dan pengembangan ruang.",
+      "Zona dapur dengan akses pintu ke area terbuka samping untuk sirkulasi udara, cuci jemur, dan pengembangan ruang.",
     materials: [
       "Titik instalasi air bersih & pembuangan",
-      "Akses langsung ke area terbuka belakang/samping",
+      "Akses langsung ke area terbuka samping",
       "Fleksibel untuk meja dapur & ruang cuci",
     ],
     images: [
@@ -249,8 +254,8 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
         alt: "Inspirasi desain dapur Rumah Tipe 30/60 Barokah Regency",
       },
     ],
-    // Rear yard + kitchen service band along the top/rear edge so Pin 5 sits in the rear zone with zero pin overlap
-    rect: { x: 0, y: 0, w: 600, h: 160 },
+    xPercent: 37,
+    yPercent: 41,
   },
 ];
 
