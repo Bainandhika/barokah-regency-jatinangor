@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -42,8 +42,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/fasad-rumah.webp",
-        width: 1200,
-        height: 900,
+        width: 765,
+        height: 1020,
         alt: "Fasad Rumah Subsidi Tipe 30/60 Barokah Regency Jatinangor",
       },
     ],
@@ -54,6 +54,10 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: ["/images/fasad-rumah.webp"],
   },
+};
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
