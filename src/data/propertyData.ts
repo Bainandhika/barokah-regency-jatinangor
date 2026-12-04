@@ -22,8 +22,10 @@ export const SITE_CONFIG = {
   instagramHandle: "@barokahregency",
   instagramUrl: "https://instagram.com/barokahregency",
   address: "Desa Cinanjung, Kec. Tanjungsari, Kab. Sumedang, Jawa Barat",
-  galleryHours: "Setiap Hari, 08.00 – 17.00 WIB",
-  googleMapsUrl: "https://maps.app.goo.gl/Kxtxmj7ZseKdZGjr9",
+  galleryHours: "setiap hari, 08.00 – 17.00 WIB",
+  googleMapsUrl: "https://maps.app.goo.gl/znZTaessdDSZR5L49",
+  googleMapsEmbedUrl:
+    "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s7388807926911646522!3m1!1sid!5m1!1sid",
   // shortcut: immutable Cache-Control in vercel.json means any updated image must use a new filename
   assets: {
     logoBarokah: "/images/logo-barokah-regency.webp",
@@ -151,7 +153,7 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
   {
     id: "ruang-tamu",
     name: "Ruang Keluarga",
-    shortLabel: "R. Keluarga",
+    shortLabel: "Ruang Keluarga",
     dimensions: "2,9 × 3,0 m",
     functionSummary:
       "Ruang keluarga sekaligus ruang tamu utama dengan akses langsung dari teras depan tanpa sekat kaku.",
@@ -171,7 +173,7 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
   {
     id: "kamar-tidur-1",
     name: "Kamar Tidur 1 (Utama)",
-    shortLabel: "KT Utama",
+    shortLabel: "Kamar Utama",
     dimensions: "2,3 × 3,0 m",
     functionSummary:
       "Kamar tidur utama yang proporsional untuk ranjang double/queen dan lemari pakaian.",
@@ -191,7 +193,7 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
   {
     id: "kamar-tidur-2",
     name: "Kamar Tidur 2 (Anak)",
-    shortLabel: "KT Anak",
+    shortLabel: "Kamar Anak",
     dimensions: "2,3 × 3,0 m",
     functionSummary:
       "Kamar tidur kedua untuk anak atau ruang kerja dengan pencahayaan alami.",
@@ -211,7 +213,7 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
   {
     id: "kamar-mandi",
     name: "Kamar Mandi",
-    shortLabel: "KM",
+    shortLabel: "Kamar Mandi",
     dimensions: "1,3 × 2,0 m",
     functionSummary:
       "Kamar mandi di area tengah yang praktis diakses dari kedua kamar tidur maupun ruang keluarga.",
