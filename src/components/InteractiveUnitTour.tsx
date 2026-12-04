@@ -61,11 +61,11 @@ export function InteractiveUnitTour({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div
           role="tablist"
           aria-label="Mode Tampilan Unit Tipe 30/60"
-          className="inline-flex rounded-xl p-1 bg-surface-container-lowest border border-outline-variant shadow-xs self-start"
+          className="inline-flex rounded-xl p-1 bg-surface-container-lowest border border-outline-variant shadow-xs self-start md:self-auto shrink-0"
         >
           <button
             type="button"
@@ -102,17 +102,14 @@ export function InteractiveUnitTour({
           </button>
         </div>
 
-        <p className="text-xs sm:text-sm text-on-surface-variant inline-flex items-center gap-1.5">
-          <Compass
-            className="h-4 w-4 text-secondary shrink-0"
-            aria-hidden="true"
-          />
-          <span>
-            {activeView === "denah"
-              ? "Ketuk ruangan pada denah untuk melihat detail & foto inspirasi"
-              : "Tampilan eksterior fasad modern minimalis Tipe 30/60"}
-          </span>
-        </p>
+        <div className="space-y-1.5 md:text-right">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-on-surface leading-snug">
+            Eksplorasi Denah &amp; Fasad Rumah
+          </h2>
+          <p className="text-sm sm:text-base font-semibold text-primary tabular-nums">
+            Luas Tanah 60&nbsp;m² (6 m × 10 m) | Luas Bangunan 30&nbsp;m²
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -306,24 +303,39 @@ export function InteractiveUnitTour({
             ref={roomDetailRef}
             className="lg:col-span-6 xl:col-span-5 rounded-3xl bg-surface-container-lowest border border-outline-variant shadow-sm p-5 sm:p-6 space-y-5 scroll-mt-24"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 text-primary px-3 py-1 text-xs font-bold tabular-nums">
-                <Maximize2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>
-                  Ruang {selectedIndex + 1} dari {hotspots.length}
-                </span>
-              </span>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary/15 text-secondary px-3 py-1 text-xs font-bold tabular-nums">
-                <Ruler className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{selectedRoom.dimensions}</span>
-              </span>
+            <div className="pb-3 border-b border-outline-variant/70 space-y-2.5">
+              <div className="flex flex-nowrap overflow-x-auto gap-2 pb-1 snap-x">
+                {hotspots.map((room) => {
+                  const isSelected = room.id === selectedRoom.id;
+                  return (
+                    <button
+                      key={room.id}
+                      type="button"
+                      onClick={() => handleSelectRoom(room.id)}
+                      aria-pressed={isSelected}
+                      className={
+                        isSelected
+                          ? "min-h-11 shrink-0 snap-start inline-flex items-center gap-1.5 rounded-full bg-primary text-white px-4 py-2 text-xs sm:text-sm font-bold tabular-nums whitespace-nowrap transition cursor-pointer"
+                          : "min-h-11 shrink-0 snap-start inline-flex items-center gap-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary px-4 py-2 text-xs sm:text-sm font-semibold tabular-nums whitespace-nowrap transition cursor-pointer"
+                      }
+                    >
+                      <span>{room.shortLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="space-y-1.5">
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-on-surface">
-                {selectedRoom.name}
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-on-surface">
+                  {selectedRoom.name}
+                </h3>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary/15 text-secondary px-3 py-1 text-xs font-bold tabular-nums shrink-0">
+                  <Ruler className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{selectedRoom.dimensions}</span>
+                </span>
+              </div>
               <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
                 {selectedRoom.functionSummary}
               </p>
@@ -374,33 +386,6 @@ export function InteractiveUnitTour({
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div className="pt-2 border-t border-outline-variant/70 space-y-2.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-                Pilih Ruangan Lain
-              </p>
-              <div className="flex flex-nowrap overflow-x-auto gap-2 pb-1 snap-x">
-                {hotspots.map((room, index) => {
-                  const isSelected = room.id === selectedRoom.id;
-                  return (
-                    <button
-                      key={room.id}
-                      type="button"
-                      onClick={() => handleSelectRoom(room.id)}
-                      aria-pressed={isSelected}
-                      className={
-                        isSelected
-                          ? "min-h-11 shrink-0 snap-start inline-flex items-center gap-1.5 rounded-full bg-primary text-white px-4 py-2 text-xs sm:text-sm font-bold tabular-nums whitespace-nowrap transition cursor-pointer"
-                          : "min-h-11 shrink-0 snap-start inline-flex items-center gap-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary px-4 py-2 text-xs sm:text-sm font-semibold tabular-nums whitespace-nowrap transition cursor-pointer"
-                      }
-                    >
-                      <span>{index + 1}.</span>
-                      <span>{room.shortLabel}</span>
-                    </button>
-                  );
-                })}
-              </div>
             </div>
           </div>
         ) : null}
