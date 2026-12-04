@@ -21,9 +21,11 @@ interface SiteVisitContextValue {
   selectedTenor: TenorYears;
   setSelectedTenor: (tenor: TenorYears) => void;
   selectedTenorOption: KprTenorOption;
+  hasTouchedTenor: boolean;
   selectedProfession: ProfessionKey;
   setSelectedProfession: (profession: ProfessionKey) => void;
   activeProfessionTab: ProfessionTabConfig;
+  hasTouchedChecklist: boolean;
   checkedDocIds: string[];
   toggleDoc: (docId: string) => void;
   readyDocsCount: number;
@@ -34,12 +36,25 @@ interface SiteVisitContextValue {
 const SiteVisitContext = createContext<SiteVisitContextValue | null>(null);
 
 export function SiteVisitProvider({ children }: { children: ReactNode }) {
-  const [selectedTenor, setSelectedTenor] = useState<TenorYears>(20);
-  const [selectedProfession, setSelectedProfession] =
+  const [selectedTenor, setSelectedTenorState] = useState<TenorYears>(20);
+  const [hasTouchedTenor, setHasTouchedTenor] = useState(false);
+  const [selectedProfession, setSelectedProfessionState] =
     useState<ProfessionKey>("pns");
+  const [hasTouchedChecklist, setHasTouchedChecklist] = useState(false);
   const [checkedDocIds, setCheckedDocIds] = useState<string[]>([]);
 
+  const setSelectedTenor = useCallback((tenor: TenorYears) => {
+    setSelectedTenorState(tenor);
+    setHasTouchedTenor(true);
+  }, []);
+
+  const setSelectedProfession = useCallback((profession: ProfessionKey) => {
+    setSelectedProfessionState(profession);
+    setHasTouchedChecklist(true);
+  }, []);
+
   const toggleDoc = useCallback((docId: string) => {
+    setHasTouchedChecklist(true);
     setCheckedDocIds((prev) =>
       prev.includes(docId)
         ? prev.filter((id) => id !== docId)
@@ -75,13 +90,23 @@ export function SiteVisitProvider({ children }: { children: ReactNode }) {
   const dynamicWhatsAppUrl = useMemo(
     () =>
       buildSurveiWhatsAppUrl({
-        tenorYears: selectedTenorOption.years,
-        monthlyInstallment: selectedTenorOption.monthlyInstallment,
-        professionLabel: activeProfessionTab.label,
-        readyDocs: readyDocsCount,
-        totalDocs: totalDocsCount,
+        ...(hasTouchedTenor
+          ? {
+              tenorYears: selectedTenorOption.years,
+              monthlyInstallment: selectedTenorOption.monthlyInstallment,
+            }
+          : {}),
+        ...(hasTouchedChecklist
+          ? {
+              professionLabel: activeProfessionTab.label,
+              readyDocs: readyDocsCount,
+              totalDocs: totalDocsCount,
+            }
+          : {}),
       }),
     [
+      hasTouchedTenor,
+      hasTouchedChecklist,
       selectedTenorOption,
       activeProfessionTab.label,
       readyDocsCount,
@@ -94,9 +119,11 @@ export function SiteVisitProvider({ children }: { children: ReactNode }) {
       selectedTenor,
       setSelectedTenor,
       selectedTenorOption,
+      hasTouchedTenor,
       selectedProfession,
       setSelectedProfession,
       activeProfessionTab,
+      hasTouchedChecklist,
       checkedDocIds,
       toggleDoc,
       readyDocsCount,
@@ -105,9 +132,13 @@ export function SiteVisitProvider({ children }: { children: ReactNode }) {
     }),
     [
       selectedTenor,
+      setSelectedTenor,
       selectedTenorOption,
+      hasTouchedTenor,
       selectedProfession,
+      setSelectedProfession,
       activeProfessionTab,
+      hasTouchedChecklist,
       checkedDocIds,
       toggleDoc,
       readyDocsCount,
