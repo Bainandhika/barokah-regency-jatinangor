@@ -4,31 +4,67 @@ import path from "node:path";
 import test from "node:test";
 import {
   BUILDING_SPECS,
+  COST_BREAKDOWN,
+  FLPP_FAQ,
   FLOORPLAN_HOTSPOTS,
   KPR_DOCUMENTS_MAP,
+  KPR_SUMMARY,
   KPR_TENORS,
+  OFFICIAL_BANK_ACCOUNT,
   PROFESSION_TABS,
   SITE_CONFIG,
 } from "../data/propertyData.ts";
-import { buildSurveiWhatsAppUrl, formatRupiah } from "./whatsapp.ts";
+import {
+  buildSharelocWhatsAppUrl,
+  buildSurveiWhatsAppUrl,
+  formatRupiah,
+} from "./whatsapp.ts";
 
-test("FLOORPLAN_HOTSPOTS has 5 rooms with coordinates within 5..95", () => {
+function assertValidWebp(filePath: string, label: string): number {
+  assert.ok(fs.existsSync(filePath), `Missing asset: ${filePath}`);
+  const buffer = fs.readFileSync(filePath);
+  assert.ok(buffer.length > 12, `Empty asset: ${filePath}`);
+  const riff = buffer.subarray(0, 4).toString("ascii");
+  const webp = buffer.subarray(8, 12).toString("ascii");
+  assert.equal(riff, "RIFF", `Invalid RIFF header for ${label}`);
+  assert.equal(webp, "WEBP", `Invalid WEBP header for ${label}`);
+  return buffer.length;
+}
+
+test("FLOORPLAN_HOTSPOTS has 5 non-overlapping rooms inside 600x1000 lot with Pin 5 at rear", () => {
   assert.equal(FLOORPLAN_HOTSPOTS.length, 5);
 
   for (const room of FLOORPLAN_HOTSPOTS) {
-    assert.ok(
-      room.xPercent >= 5 && room.xPercent <= 95,
-      `${room.id} xPercent (${room.xPercent}) out of bounds`,
-    );
-    assert.ok(
-      room.yPercent >= 5 && room.yPercent <= 95,
-      `${room.id} yPercent (${room.yPercent}) out of bounds`,
-    );
+    const { x, y, w, h } = room.rect;
+    assert.ok(x >= 0 && x + w <= 600, `${room.id} X bounds invalid`);
+    assert.ok(y >= 0 && y + h <= 1000, `${room.id} Y bounds invalid`);
+    assert.ok(w >= 120 && h >= 120, `${room.id} too small for mobile tap target`);
     assert.ok(room.materials.length > 0, `${room.id} must have materials`);
   }
+
+  for (let i = 0; i < FLOORPLAN_HOTSPOTS.length; i++) {
+    for (let j = i + 1; j < FLOORPLAN_HOTSPOTS.length; j++) {
+      const a = FLOORPLAN_HOTSPOTS[i].rect;
+      const b = FLOORPLAN_HOTSPOTS[j].rect;
+      const overlaps =
+        a.x < b.x + b.w &&
+        a.x + a.w > b.x &&
+        a.y < b.y + b.h &&
+        a.y + a.h > b.y;
+      assert.equal(
+        overlaps,
+        false,
+        `Rooms ${FLOORPLAN_HOTSPOTS[i].id} and ${FLOORPLAN_HOTSPOTS[j].id} overlap`,
+      );
+    }
+  }
+
+  const dapur = FLOORPLAN_HOTSPOTS.find((r) => r.id === "dapur");
+  assert.ok(dapur, "dapur room must exist");
+  assert.equal(dapur.rect.y, 0, "Pin 5 (dapur) must sit in the rear yard zone");
 });
 
-test("FLOORPLAN_HOTSPOTS room inspiration images exist with valid JPEG signatures", () => {
+test("FLOORPLAN_HOTSPOTS room inspiration images are compressed WebP totaling < 400 KB", () => {
   const expectedRooms = [
     "dapur",
     "kamar-tidur-2",
@@ -42,25 +78,24 @@ test("FLOORPLAN_HOTSPOTS room inspiration images exist with valid JPEG signature
     [...expectedRooms].sort(),
   );
 
+  let totalBytes = 0;
   for (const room of FLOORPLAN_HOTSPOTS) {
     assert.equal(room.images.length, 1, `${room.id} must have 1 image`);
 
     for (const image of room.images) {
+      assert.ok(image.src.endsWith(".webp"), `${image.src} should be WebP`);
       const filePath = path.join(process.cwd(), "public", image.src);
-      assert.ok(fs.existsSync(filePath), `Missing room image: ${filePath}`);
-
-      const buffer = fs.readFileSync(filePath);
-      assert.ok(buffer.length > 3, `Empty room image: ${filePath}`);
-      assert.deepEqual(
-        [buffer[0], buffer[1], buffer[2]],
-        [0xff, 0xd8, 0xff],
-        `Invalid JPEG signature for ${image.src}`,
-      );
+      totalBytes += assertValidWebp(filePath, image.src);
     }
   }
+
+  assert.ok(
+    totalBytes < 400 * 1024,
+    `Room WebP total (${totalBytes} B) must be under 400 KB`,
+  );
 });
 
-test("BUILDING_SPECS has 12 SNI specs, uses 2200 VA, and contains no kva typo", () => {
+test("BUILDING_SPECS has 12 SNI specs, spotlights 2200 VA, and fixes Submersible wording", () => {
   assert.equal(BUILDING_SPECS.length, 12);
 
   const powerSpec = BUILDING_SPECS.find((spec) =>
@@ -68,6 +103,13 @@ test("BUILDING_SPECS has 12 SNI specs, uses 2200 VA, and contains no kva typo", 
   );
   assert.ok(powerSpec, "Daya Listrik spec must exist");
   assert.equal(powerSpec.value, "2200 VA");
+  assert.equal(powerSpec.highlight, true);
+
+  const waterSpec = BUILDING_SPECS.find((spec) =>
+    spec.label.toLowerCase().includes("sumber air"),
+  );
+  assert.ok(waterSpec, "Sumber Air spec must exist");
+  assert.equal(waterSpec.value, "Artesis / Submersible");
 
   for (const spec of BUILDING_SPECS) {
     assert.equal(
@@ -76,6 +118,23 @@ test("BUILDING_SPECS has 12 SNI specs, uses 2200 VA, and contains no kva typo", 
       `Found kva typo in ${spec.label}: ${spec.value}`,
     );
   }
+});
+
+test("COST_BREAKDOWN sums transparently to Rp 10.000.000, matches simulator DP, and removes JBR", () => {
+  const sum = COST_BREAKDOWN.reduce((acc, item) => acc + item.amount, 0);
+  assert.equal(sum, 10_000_000);
+
+  const dpItem = COST_BREAKDOWN.find((item) =>
+    item.label.toLowerCase().includes("uang muka"),
+  );
+  assert.ok(dpItem, "DP row must exist in COST_BREAKDOWN");
+  assert.equal(dpItem.amount, KPR_SUMMARY.downPayment);
+
+  assert.equal(OFFICIAL_BANK_ACCOUNT.receiptEntity.includes("JBR"), false);
+  assert.equal(OFFICIAL_BANK_ACCOUNT.securityNote.includes("JBR"), false);
+  assert.ok(
+    OFFICIAL_BANK_ACCOUNT.securityNote.includes("Barokah Regency Jatinangor"),
+  );
 });
 
 test("PROFESSION_TABS document counts match 9 (PNS), 8 (Swasta), and 10 (Wiraswasta)", () => {
@@ -97,59 +156,67 @@ test("PROFESSION_TABS document counts match 9 (PNS), 8 (Swasta), and 10 (Wiraswa
   }
 });
 
-test("KPR_TENORS has 3 options with 20-year favorite at Rp 1.045.700", () => {
+test("KPR_TENORS has 3 options with 20-year favorite at Rp\\u00A01.045.700", () => {
   assert.equal(KPR_TENORS.length, 3);
 
   const favorite = KPR_TENORS.find((tenor) => tenor.years === 20);
   assert.ok(favorite, "20-year tenor must exist");
   assert.equal(favorite.isFavorite, true);
   assert.equal(favorite.monthlyInstallment, 1_045_700);
-  assert.equal(formatRupiah(favorite.monthlyInstallment), "Rp 1.045.700");
+  assert.equal(formatRupiah(favorite.monthlyInstallment), "Rp\u00A01.045.700");
 });
 
-test("buildSurveiWhatsAppUrl builds properly encoded WhatsApp URL with context", () => {
-  const url = buildSurveiWhatsAppUrl({
+test("buildSurveiWhatsAppUrl omits cold checklist/tenor noise when untouched and includes context when provided", () => {
+  const coldUrl = buildSurveiWhatsAppUrl();
+  assert.ok(coldUrl.startsWith("https://wa.me/628112049804?text="));
+  const coldDecoded = decodeURIComponent(coldUrl.split("?text=")[1]);
+  assert.equal(coldDecoded.includes("PNS"), false);
+  assert.equal(coldDecoded.includes("berkas"), false);
+  assert.equal(coldDecoded.includes("Tenor"), false);
+
+  const warmUrl = buildSurveiWhatsAppUrl({
     tenorYears: 20,
     monthlyInstallment: 1_045_700,
     professionLabel: "PNS / ASN",
     readyDocs: 5,
     totalDocs: 9,
   });
+  const warmDecoded = decodeURIComponent(warmUrl.split("?text=")[1]);
+  assert.ok(warmDecoded.includes("Tenor 20 Tahun"));
+  assert.ok(warmDecoded.includes("Rp\u00A01.045.700"));
+  assert.ok(warmDecoded.includes("PNS / ASN"));
+  assert.ok(warmDecoded.includes("5/9 berkas siap"));
 
-  assert.ok(url.startsWith("https://wa.me/628112049804?text="));
-
-  const encodedQuery = url.split("?text=")[1];
-  const decodedText = decodeURIComponent(encodedQuery);
-
-  assert.ok(decodedText.includes("Tenor 20 Tahun"));
-  assert.ok(decodedText.includes("Rp 1.045.700"));
-  assert.ok(decodedText.includes("PNS / ASN"));
-  assert.ok(decodedText.includes("5/9 berkas siap"));
+  const sharelocUrl = buildSharelocWhatsAppUrl();
+  assert.ok(sharelocUrl.startsWith("https://wa.me/628112049804?text="));
+  assert.ok(
+    decodeURIComponent(sharelocUrl.split("?text=")[1])
+      .toLowerCase()
+      .includes("shareloc"),
+  );
 });
 
-test("All 7 local image assets exist with valid PNG/WEBP binary signatures", () => {
-  const assetPaths = Object.values(SITE_CONFIG.assets);
-  assert.equal(assetPaths.length, 7);
+test("FLPP_FAQ has 4 concise questions", () => {
+  assert.equal(FLPP_FAQ.length, 4);
+  for (const item of FLPP_FAQ) {
+    assert.ok(item.question.length > 10);
+    assert.ok(item.answer.length > 30);
+  }
+});
+
+test("All local SITE_CONFIG.assets exist as valid WEBP and logo-whatsapp.png is removed", () => {
+  const assetPaths = new Set(Object.values(SITE_CONFIG.assets));
+  assert.ok(assetPaths.size >= 7);
 
   for (const assetPath of assetPaths) {
+    assert.ok(assetPath.endsWith(".webp"), `${assetPath} should be WebP`);
     const filePath = path.join(process.cwd(), "public", assetPath);
-    assert.ok(fs.existsSync(filePath), `Missing asset: ${filePath}`);
-
-    const buffer = fs.readFileSync(filePath);
-    assert.ok(buffer.length > 0, `Empty asset: ${filePath}`);
-
-    if (assetPath.endsWith(".png")) {
-      const pngMagic = buffer.subarray(0, 8);
-      assert.deepEqual(
-        [...pngMagic],
-        [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
-        `Invalid PNG signature for ${assetPath}`,
-      );
-    } else if (assetPath.endsWith(".webp")) {
-      const riff = buffer.subarray(0, 4).toString("ascii");
-      const webp = buffer.subarray(8, 12).toString("ascii");
-      assert.equal(riff, "RIFF", `Invalid RIFF header for ${assetPath}`);
-      assert.equal(webp, "WEBP", `Invalid WEBP header for ${assetPath}`);
-    }
+    assertValidWebp(filePath, assetPath);
   }
+
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), "public", "images", "logo-whatsapp.png")),
+    false,
+    "logo-whatsapp.png must be deleted in favor of inline SVG",
+  );
 });
