@@ -23,14 +23,6 @@ export interface LocationLandmark {
   category: string;
 }
 
-export interface FloorplanRect {
-  /** Coordinates in cm on a 600 × 1000 cm lot (0,0 = rear-left). */
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
 export interface FloorplanHotspot {
   id: string;
   name: string;
@@ -44,7 +36,9 @@ export interface FloorplanHotspot {
     label?: string;
     objectPosition?: string;
   }[];
-  rect: FloorplanRect;
+  /** Pin coordinates (0–100%) relative to floorplan image. */
+  xPercent: number;
+  yPercent: number;
 }
 
 export interface BuildingSpec {
