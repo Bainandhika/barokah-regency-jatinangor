@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Zap } from "lucide-react";
 import type { BuildingSpec } from "@/types/property";
 
 interface BuildingSpecsGridProps {
@@ -8,9 +8,12 @@ interface BuildingSpecsGridProps {
 export function BuildingSpecsGrid({ specs }: BuildingSpecsGridProps) {
   return (
     <div className="rounded-3xl shadow-sm overflow-hidden">
-      <div className="bg-primary text-white px-6 py-4 rounded-t-3xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div className="bg-primary text-white px-5 sm:px-6 py-4 rounded-t-3xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <ShieldCheck className="h-5 w-5 text-secondary shrink-0" aria-hidden="true" />
+          <ShieldCheck
+            className="h-5 w-5 text-secondary-light shrink-0"
+            aria-hidden="true"
+          />
           <h3 className="font-display text-lg sm:text-xl font-bold">
             Spesifikasi Teknis Bangunan — Standar SNI
           </h3>
@@ -21,26 +24,38 @@ export function BuildingSpecsGrid({ specs }: BuildingSpecsGridProps) {
         </span>
       </div>
 
-      <div className="bg-surface-container-lowest border-x border-b border-outline-variant rounded-b-3xl p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {specs.map((spec, index) => (
-          <div
-            key={spec.label}
-            className="rounded-2xl bg-surface-container-low/70 border border-outline-variant/80 p-4 flex items-start gap-3"
-          >
-            <span className="h-7 w-7 rounded-full bg-primary/10 text-primary text-xs font-bold tabular-nums flex items-center justify-center shrink-0 mt-0.5">
-              {index + 1}
-            </span>
-
-            <div className="min-w-0 space-y-0.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+      <div className="bg-surface-container-lowest border-x border-b border-outline-variant rounded-b-3xl p-4 sm:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        {specs.map((spec) =>
+          spec.highlight ? (
+            <div
+              key={spec.label}
+              className="rounded-2xl bg-primary/5 border-2 border-primary/45 p-3 space-y-0.5"
+            >
+              <p className="text-[11px] font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+                <Zap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{spec.label}</span>
+              </p>
+              <p className="text-sm sm:text-base font-extrabold text-primary leading-snug tabular-nums">
+                {spec.value}
+              </p>
+              <p className="text-[11px] font-semibold text-primary/80">
+                Daya unggulan
+              </p>
+            </div>
+          ) : (
+            <div
+              key={spec.label}
+              className="rounded-2xl bg-surface-container-low/70 border border-outline-variant/80 p-3 space-y-0.5"
+            >
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
                 {spec.label}
               </p>
-              <p className="text-sm sm:text-base font-bold text-on-surface tabular-nums">
+              <p className="text-sm font-bold text-on-surface leading-snug tabular-nums">
                 {spec.value}
               </p>
             </div>
-          </div>
-        ))}
+          ),
+        )}
       </div>
     </div>
   );
