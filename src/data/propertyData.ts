@@ -104,7 +104,7 @@ export const ADVANTAGES: AdvantageItem[] = [
     id: "fasilitas-lengkap",
     title: "Masjid & One Gate System",
     description:
-      "Masjid kawasan, keamanan 24 jam, jalan paving, drainase tertutup, dan taman.",
+      "Masjid kawasan, keamanan 24 jam, jalan lingkungan paving, drainase tertutup, taman, playground, dan area olahraga.",
     iconName: "Building2",
   },
   {
@@ -114,6 +114,21 @@ export const ADVANTAGES: AdvantageItem[] = [
       "Fasad modern minimalis dengan prospek nilai sewa dan investasi di koridor Jatinangor.",
     iconName: "Home",
   },
+];
+
+export const HOUSING_FACILITIES: string[] = [
+  "One Gate System",
+  "Keamanan 24 Jam",
+  "Jalan Lingkungan Paving",
+  "Drainase Tertutup",
+  "Taman & Area Hijau",
+];
+
+export const INFRASTRUCTURE_AMENITIES: string[] = [
+  "Masjid",
+  "Taman",
+  "Playground",
+  "Area Olahraga",
 ];
 
 export const LOCATION_LANDMARKS: LocationLandmark[] = [
@@ -142,11 +157,17 @@ export const LOCATION_LANDMARKS: LocationLandmark[] = [
     category: "Pendidikan",
   },
   {
-    id: "koridor-industri",
-    minutes: 32,
-    label: "Koridor Industri / PT.\u00A0WIN Distribusi Nusantara",
+    id: "koridor-industri-1",
+    minutes: 23,
+    label: "PT.\u00A0KAHATEX",
     category: "Kawasan Kerja",
   },
+  {
+    id: "koridor-industri-2",
+    minutes: 32,
+    label: "PT.\u00A0WIN Distribusi Nusantara",
+    category: "Kawasan Kerja",
+  }
 ];
 
 // Coordinates calibrated directly to public/images/denah-rumah.webp (1536×2752)
@@ -159,9 +180,9 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
     functionSummary:
       "Ruang keluarga sekaligus ruang tamu utama dengan akses langsung dari teras depan tanpa sekat kaku.",
     materials: [
-      "Lantai keramik 30×30 putih / 40×40",
-      "Dinding hebel plester aci finish cat",
-      "Plafon gypsum tinggi & jendela kayu mahoni",
+      "Lantai keramik 40×40",
+      "Dinding hebel, plester aci",
+      "Plafon gypsum & kusen aluminium",
     ],
     images: [
       {
@@ -180,9 +201,9 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
     functionSummary:
       "Kamar tidur utama yang proporsional untuk ranjang double/queen dan lemari pakaian.",
     materials: [
-      "Lantai keramik 30×30 putih / 40×40",
-      "Kusen & daun jendela kayu mahoni",
-      "Daun pintu kayu & plafon gypsum",
+      "Lantai keramik 40×40",
+      "Kusen aluminium",
+      "Plafon gypsum & dinding hebel, plester aci",
     ],
     images: [
       {
@@ -201,9 +222,9 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
     functionSummary:
       "Kamar tidur kedua untuk anak atau ruang kerja dengan pencahayaan alami.",
     materials: [
-      "Lantai keramik 30×30 putih / 40×40",
-      "Dinding hebel plester aci finish cat",
-      "Plafon gypsum & pintu kayu standar SNI",
+      "Lantai keramik 40×40",
+      "Dinding hebel, plester aci",
+      "Plafon gypsum & kusen aluminium",
     ],
     images: [
       {
@@ -222,15 +243,14 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
     functionSummary:
       "Kamar mandi di area tengah yang praktis diakses dari kedua kamar tidur maupun ruang keluarga.",
     materials: [
-      "Sanitair kloset jongkok",
+      "Sanitary kloset jongkok",
       "Lantai & dinding keramik anti-slip",
-      "Sumber air artesis / submersible bersih",
+      "Sumber air artesis bersih",
     ],
     images: [
       {
         src: "/images/inspirasi-kamar-mandi.webp",
         alt: "Inspirasi desain kamar mandi Rumah Tipe 30/60 Barokah Regency",
-        objectPosition: "50% 62%",
       },
     ],
     xPercent: 49,
@@ -240,7 +260,7 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
     id: "dapur",
     name: "Dapur & Area Terbuka",
     shortLabel: "Dapur",
-    dimensions: "2,2 × 2,0 m + Area Terbuka",
+    dimensions: "2,2 × 2,0 m",
     functionSummary:
       "Zona dapur dengan akses pintu ke area terbuka samping untuk sirkulasi udara, cuci jemur, dan pengembangan ruang.",
     materials: [
@@ -260,18 +280,17 @@ export const FLOORPLAN_HOTSPOTS: FloorplanHotspot[] = [
 ];
 
 export const BUILDING_SPECS: BuildingSpec[] = [
-  { label: "Pondasi", value: "Batu belah" },
-  { label: "Struktur", value: "Beton bertulang" },
-  { label: "Dinding", value: "Hebel, plester aci, finish cat" },
-  { label: "Lantai", value: "Keramik 30×30 putih / 40×40" },
+  { label: "Pondasi", value: "Batu Belah" },
+  { label: "Struktur", value: "Beton Bertulang" },
+  { label: "Dinding", value: "Hebel, Plester Aci" },
+  { label: "Rangka Atap", value: "Baja Ringan" },
+  { label: "Genteng", value: "Metal" },
   { label: "Plafon", value: "Gypsum" },
-  { label: "Rangka Atap", value: "Baja ringan" },
-  { label: "Penutup Atap", value: "Metal roof" },
-  { label: "Kusen & Jendela", value: "Kayu mahoni" },
-  { label: "Daun Pintu", value: "Kayu" },
-  { label: "Sanitair", value: "Kloset jongkok" },
-  { label: "Sumber Air", value: "Artesis / Submersible" },
-  { label: "Daya Listrik", value: "2200 VA", highlight: true },
+  { label: "Sanitary", value: "Kloset Jongkok" },
+  { label: "Lantai", value: "Keramik 40×40" },
+  { label: "Kusen", value: "Aluminium" },
+  { label: "Listrik", value: "1300 Watt" },
+  { label: "Air", value: "Artesis" },
 ];
 
 export const KPR_SUMMARY = {
