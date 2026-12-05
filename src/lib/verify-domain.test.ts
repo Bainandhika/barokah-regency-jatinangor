@@ -7,6 +7,8 @@ import {
   COST_BREAKDOWN,
   FLPP_FAQ,
   FLOORPLAN_HOTSPOTS,
+  HOUSING_FACILITIES,
+  INFRASTRUCTURE_AMENITIES,
   KPR_DOCUMENTS_MAP,
   KPR_SUMMARY,
   KPR_TENORS,
@@ -91,29 +93,55 @@ test("FLOORPLAN_HOTSPOTS room inspiration images are compressed WebP totaling < 
   );
 });
 
-test("BUILDING_SPECS has 12 SNI specs, spotlights 2200 VA, and fixes Submersible wording", () => {
-  assert.equal(BUILDING_SPECS.length, 12);
+test("BUILDING_SPECS has 11 specs matching brochure and removes stale room/building wording", () => {
+  assert.equal(BUILDING_SPECS.length, 11);
 
-  const powerSpec = BUILDING_SPECS.find((spec) =>
-    spec.label.toLowerCase().includes("daya listrik"),
+  const specByLabel = Object.fromEntries(
+    BUILDING_SPECS.map((spec) => [spec.label, spec]),
   );
-  assert.ok(powerSpec, "Daya Listrik spec must exist");
-  assert.equal(powerSpec.value, "2200 VA");
-  assert.equal(powerSpec.highlight, true);
 
-  const waterSpec = BUILDING_SPECS.find((spec) =>
-    spec.label.toLowerCase().includes("sumber air"),
-  );
-  assert.ok(waterSpec, "Sumber Air spec must exist");
-  assert.equal(waterSpec.value, "Artesis / Submersible");
+  assert.equal(specByLabel["Listrik"]?.value, "1300 Watt");
+  assert.ok(!specByLabel["Listrik"]?.highlight);
+  assert.equal(specByLabel["Air"]?.value, "Artesis");
+  assert.equal(specByLabel["Kusen"]?.value, "Aluminium");
+  assert.equal(specByLabel["Lantai"]?.value, "Keramik 40×40");
+  assert.equal(specByLabel["Genteng"]?.value, "Metal");
 
+  const staleTerms = ["2200", "mahoni", "30×30", "submersible", "kva"];
   for (const spec of BUILDING_SPECS) {
-    assert.equal(
-      spec.value.toLowerCase().includes("kva"),
-      false,
-      `Found kva typo in ${spec.label}: ${spec.value}`,
-    );
+    const val = spec.value.toLowerCase();
+    for (const term of staleTerms) {
+      assert.equal(
+        val.includes(term),
+        false,
+        `Found stale term "${term}" in ${spec.label}: ${spec.value}`,
+      );
+    }
   }
+
+  for (const room of FLOORPLAN_HOTSPOTS) {
+    for (const mat of room.materials) {
+      const lower = mat.toLowerCase();
+      for (const term of staleTerms) {
+        assert.equal(
+          lower.includes(term),
+          false,
+          `Found stale term "${term}" in ${room.id} material: ${mat}`,
+        );
+      }
+    }
+  }
+});
+
+test("HOUSING_FACILITIES and INFRASTRUCTURE_AMENITIES match brochure items", () => {
+  assert.equal(HOUSING_FACILITIES.length, 5);
+  assert.ok(HOUSING_FACILITIES.includes("One Gate System"));
+  assert.ok(HOUSING_FACILITIES.includes("Drainase Tertutup"));
+
+  assert.equal(INFRASTRUCTURE_AMENITIES.length, 4);
+  assert.ok(INFRASTRUCTURE_AMENITIES.includes("Masjid"));
+  assert.ok(INFRASTRUCTURE_AMENITIES.includes("Playground"));
+  assert.ok(INFRASTRUCTURE_AMENITIES.includes("Area Olahraga"));
 });
 
 test("COST_BREAKDOWN sums transparently to Rp 10.000.000, matches simulator DP, and removes JBR", () => {
