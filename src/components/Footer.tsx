@@ -140,7 +140,7 @@ export function Footer() {
             <p className="text-sm text-background/80 leading-relaxed">
               Didukung program KPR FLPP Subsidi Pemerintah dengan suku bunga{" "}
               <span className="font-semibold text-white">
-                flat 5% tetap hingga lunas
+                tetap 5% hingga lunas
               </span>{" "}
               melalui Bank BTN, Bank BTN Syariah, dan BP Tapera.
             </p>
@@ -152,7 +152,6 @@ export function Footer() {
             © {currentYear} PT.&nbsp;Barokah Abadi Mulialand —{" "}
             {SITE_CONFIG.brandName}
           </p>
-          <p>Rumah Subsidi Tipe 30/60 • Cinanjung, Kab. Sumedang</p>
         </div>
       </div>
     </footer>
