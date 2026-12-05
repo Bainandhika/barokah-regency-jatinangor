@@ -1,13 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import {
   CalendarCheck,
   CheckCircle2,
   ClipboardCheck,
   MapPin,
   Navigation,
-  ShieldCheck,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/propertyData";
 import { formatRupiah } from "@/lib/whatsapp";
@@ -31,43 +29,8 @@ export function ClosingCtaSection() {
       className="bg-gradient-to-br from-primary to-primary-container text-white py-12 md:py-20 scroll-mt-24"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 space-y-8">
-        {/* shortcut: real-site proof card uses actual built-unit photo fasad-rumah.webp (unit A33); expand into a multi-photo handover gallery once developer supplies handover photos */}
-        <div className="rounded-3xl bg-white/8 border border-white/15 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <div className="relative w-full sm:w-44 aspect-[4/3] rounded-2xl overflow-hidden border border-white/20 shrink-0">
-            <Image
-              src={SITE_CONFIG.assets.facade}
-              alt="Foto asli unit terbangun Blok A33 dan jalan paving di Barokah Regency Jatinangor"
-              fill
-              sizes="(max-width: 640px) 100vw, 176px"
-              className="object-cover"
-            />
-          </div>
-          <div className="space-y-1.5 min-w-0">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-secondary-light">
-              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Bukti Lokasi &amp; Unit Terbangun Asli</span>
-            </p>
-            <p className="text-base sm:text-lg font-bold text-white leading-snug">
-              Unit Contoh Blok A33 &amp; Jalan Paving Siap Ditinjau Langsung
-            </p>
-            <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-              Foto di atas adalah unit asli di Cinanjung (bukan render 3D).
-              Kunjungi langsung setiap hari pukul 08.00–17.00 WIB atau minta
-              video progres &amp; dokumentasi serah terima terbaru via WhatsApp.
-            </p>
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/20 text-white px-3.5 py-1 text-xs font-bold tracking-wide uppercase">
-              <CalendarCheck
-                className="h-3.5 w-3.5 text-secondary-light shrink-0"
-                aria-hidden="true"
-              />
-              <span>Checkpoint 5 • Jadwalkan Survei Lokasi</span>
-            </span>
-
             <h2 className="font-display text-3xl sm:text-4xl font-bold leading-tight text-white">
               Siap Meninjau Langsung Unit Contoh di Cinanjung?
             </h2>
@@ -86,13 +49,6 @@ export function ClosingCtaSection() {
                 />
                 <span>Galeri buka {SITE_CONFIG.galleryHours}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin
-                  className="h-4 w-4 text-secondary-light shrink-0"
-                  aria-hidden="true"
-                />
-                <span>100% Bebas Banjir</span>
-              </span>
             </div>
           </div>
 
@@ -104,7 +60,7 @@ export function ClosingCtaSection() {
                     Ringkasan Kunjungan Virtual Anda
                   </p>
                   <p className="text-base sm:text-lg font-bold text-white mt-0.5">
-                    {SITE_CONFIG.shortName} • {SITE_CONFIG.unitTypeLabel}
+                    {SITE_CONFIG.shortName} {SITE_CONFIG.unitTypeLabel}
                   </p>
                 </div>
                 <span className="rounded-full bg-secondary text-white px-3 py-1 text-xs font-bold shrink-0">
