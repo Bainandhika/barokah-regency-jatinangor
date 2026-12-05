@@ -18,10 +18,6 @@ export function BuildingSpecsGrid({ specs }: BuildingSpecsGridProps) {
             Spesifikasi Teknis Bangunan — Standar SNI
           </h3>
         </div>
-
-        <span className="inline-flex items-center self-start sm:self-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tabular-nums">
-          {specs.length} Komponen Konstruksi
-        </span>
       </div>
 
       <div className="bg-surface-container-lowest border-x border-b border-outline-variant rounded-b-3xl p-4 sm:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
