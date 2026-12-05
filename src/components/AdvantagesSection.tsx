@@ -1,12 +1,17 @@
 import {
   Building2,
+  CheckCircle2,
   Home,
   MapPin,
   Route,
   Trees,
   type LucideIcon,
 } from "lucide-react";
-import { ADVANTAGES } from "@/data/propertyData";
+import {
+  ADVANTAGES,
+  HOUSING_FACILITIES,
+  INFRASTRUCTURE_AMENITIES,
+} from "@/data/propertyData";
 import type { AdvantageItem } from "@/types/property";
 
 const ADVANTAGE_ICONS: Record<AdvantageItem["iconName"], LucideIcon> = {
@@ -57,6 +62,48 @@ export function AdvantagesSection() {
               </article>
             );
           })}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+          <div className="rounded-2xl bg-surface-container-lowest border border-outline-variant shadow-xs p-5 space-y-3">
+            <h3 className="text-base font-bold text-on-surface">
+              Fasilitas Perumahan
+            </h3>
+            <ul className="space-y-2">
+              {HOUSING_FACILITIES.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm text-on-surface-variant"
+                >
+                  <CheckCircle2
+                    className="h-4 w-4 text-primary shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl bg-surface-container-lowest border border-outline-variant shadow-xs p-5 space-y-3">
+            <h3 className="text-base font-bold text-on-surface">
+              Sarana &amp; Prasarana
+            </h3>
+            <ul className="space-y-2">
+              {INFRASTRUCTURE_AMENITIES.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm text-on-surface-variant"
+                >
+                  <CheckCircle2
+                    className="h-4 w-4 text-primary shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
